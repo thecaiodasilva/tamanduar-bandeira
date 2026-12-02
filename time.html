@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Time — Touros Rugby Clube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="pride-stripe"></div>
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">TRC</span>
+      <span class="brand-text"><strong>Touros</strong><small>Rugby Clube</small></span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Início</a>
+      <a href="time.html" class="active">O Time</a>
+      <a href="tecnica.html">Comissão Técnica</a>
+      <a href="jogos.html">Jogos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="loja.html">Loja</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Elenco</p>
+    <h1>O Time</h1>
+    <p>Duas equipes, uma identidade. Conheça o elenco masculino e feminino do Touros Rugby Clube.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="tabs">
+      <a href="time.html" class="active">Visão geral</a>
+      <a href="masculina.html">Time Masculino</a>
+      <a href="feminina.html">Time Feminino</a>
+    </div>
+
+    <div class="split">
+      <article class="split-card masc reveal">
+        <p class="eyebrow">Categoria principal</p>
+        <h3>Time Masculino</h3>
+        <p>Elenco adulto que disputa o Campeonato Estadual e a Copa Regional.</p>
+        <a href="masculina.html" class="btn btn-primary btn-sm">Ver elenco masculino</a>
+      </article>
+
+      <article class="split-card fem reveal">
+        <p class="eyebrow">Categoria principal</p>
+        <h3>Time Feminino</h3>
+        <p>Equipe em ascensão, com foco em formação e no circuito estadual de rugby feminino.</p>
+        <a href="feminina.html" class="btn btn-primary btn-sm">Ver elenco feminino</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Nossa essência</p>
+      <h2>Como jogamos</h2>
+      <p>Um clube formador, que valoriza o processo tanto quanto o resultado.</p>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card reveal">
+        <div class="ico">🛡️</div>
+        <h3>Disciplina</h3>
+        <p>Compromisso com treinos, horários, hierarquia e respeito ao próximo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🤝</div>
+        <h3>Respeito</h3>
+        <p>Com o adversário, com a arbitragem e com cada companheiro de equipe.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">💪</div>
+        <h3>Resiliência</h3>
+        <p>Levantar depois de cada queda e seguir jogando, juntos.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🌈</div>
+        <h3>Pertencimento</h3>
+        <p>Um espaço seguro para todas as pessoas, sem exceção.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="pride-stripe"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:18px">
+          <span class="brand-mark">TRC</span>
+          <span class="brand-text"><strong>Touros</strong><small>Rugby Clube</small></span>
+        </a>
+        <p>Formando atletas e pessoas desde 2014. Rugby para todos, dentro e fora de campo.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="time.html">O Time</a></li>
+          <li><a href="tecnica.html">Comissão Técnica</a></li>
+          <li><a href="jogos.html">Jogos</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="mailto:contato@tourosrugby.com">contato@tourosrugby.com</a></li>
+          <li><a href="tel:+5500912345678">(00) 91234-5678</a></li>
+          <li><a href="loja.html">Loja oficial</a></li>
+          <li><a href="contato.html">Seja patrocinador</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="ano"></span> Touros Rugby Clube. Todos os direitos reservados.</span>
+      <span>Feito com paixão pelo rugby 🏉</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
