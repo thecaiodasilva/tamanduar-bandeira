@@ -1,8 +1,8 @@
-/* ================= TOUROS RUGBY CLUBE — SCRIPTS ================= */
+/* ================= TAMANDUÁS-BANDEIRA RC — SCRIPTS ================= */
 (function () {
   'use strict';
 
-  /* -------- header ao rolar -------- */
+  /* -------- header ao rolar (fixo sempre) -------- */
   var header = document.getElementById('header');
   if (header) {
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 10); };
@@ -24,6 +24,60 @@
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
+  }
+
+  /* -------- slider do hero (só na home) -------- */
+  var slider = document.getElementById('hero-slider');
+  if (slider) {
+    var slides = slider.querySelectorAll('.slide');
+    var dotsBox = slider.querySelector('.slider-dots');
+    var prevBtn = slider.querySelector('.slider-arrow.prev');
+    var nextBtn = slider.querySelector('.slider-arrow.next');
+    var current = 0;
+    var timer = null;
+    var INTERVAL = 5000;
+
+    // cria bolinhas
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Ir para slide ' + (i + 1));
+      dot.addEventListener('click', function () { goTo(i); });
+      dotsBox.appendChild(dot);
+    });
+    var dots = dotsBox.querySelectorAll('.dot');
+
+    function goTo(index) {
+      if (!slides.length) return;
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      resetTimer();
+    }
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+    function resetTimer() {
+      clearInterval(timer);
+      if (slides.length > 1) timer = setInterval(next, INTERVAL);
+    }
+
+    if (slides.length) slides[0].classList.add('active');
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+    if (nextBtn) nextBtn.addEventListener('click', next);
+
+    // pausa no hover
+    slider.addEventListener('mouseenter', function () { clearInterval(timer); });
+    slider.addEventListener('mouseleave', resetTimer);
+
+    // pausa quando a aba não está visível
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearInterval(timer);
+      else resetTimer();
+    });
+
+    resetTimer();
   }
 
   /* -------- animação de entrada -------- */
@@ -50,9 +104,9 @@
         var suffix = el.dataset.suffix || '';
         var cur = 0;
         var step = Math.max(1, Math.round(target / 40));
-        var timer = setInterval(function () {
+        var t = setInterval(function () {
           cur += step;
-          if (cur >= target) { cur = target; clearInterval(timer); }
+          if (cur >= target) { cur = target; clearInterval(t); }
           el.textContent = cur + suffix;
         }, 28);
         obs.unobserve(el);
@@ -72,7 +126,7 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
 
-  /* -------- carrinho (somente na página da loja) -------- */
+  /* -------- carrinho (só na página da loja) -------- */
   var drawer = document.getElementById('cart-drawer');
   if (drawer) {
     var cart = new Map();
@@ -88,11 +142,9 @@
     function renderCart() {
       var count = 0, total = 0;
       cartBody.innerHTML = '';
-
       if (cart.size === 0) {
         cartBody.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um produto da loja oficial.</p>';
       }
-
       cart.forEach(function (item, id) {
         count += item.qty;
         total += item.qty * item.price;
@@ -107,7 +159,6 @@
           '</div>';
         cartBody.appendChild(row);
       });
-
       cartTotalEl.textContent = money(total);
       badge.textContent = count;
       badge.style.display = count ? 'grid' : 'none';
@@ -161,12 +212,8 @@
       var id = btn.dataset.id;
       var item = cart.get(id);
       if (!item) return;
-      if (btn.dataset.action === 'inc') {
-        item.qty += 1;
-      } else {
-        item.qty -= 1;
-        if (item.qty <= 0) cart.delete(id);
-      }
+      if (btn.dataset.action === 'inc') item.qty += 1;
+      else { item.qty -= 1; if (item.qty <= 0) cart.delete(id); }
       renderCart();
     });
 
