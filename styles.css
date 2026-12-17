@@ -191,7 +191,10 @@ section{padding:88px 0;position:relative}
   height:clamp(360px,55vh,580px);
   overflow:hidden;background:#1A120C;
 }
-.hero-slider{position:relative;width:100%;height:100%}
+.hero-slider{
+  position:relative;
+  width:100%;
+  height:100%}
 
 .slide{
   position:absolute;inset:0;
@@ -247,7 +250,10 @@ section{padding:88px 0;position:relative}
 .dot:hover{background:rgba(255,255,255,.85)}
 .dot.active{background:var(--amarelo);transform:scale(1.3)}
 
-.hero-content{padding:64px 0 80px}
+.hero-content{
+  padding:64px 0 80px;
+  margin-inline: 1.5rem;
+}
 .hero-text{max-width:780px}
 .hero h1{
   font-size:clamp(1.7rem,4.6vw,3.6rem);
@@ -597,15 +603,7 @@ section{padding:88px 0;position:relative}
 }
 
 /* ---------- TOAST ---------- */
-.toast{
-  position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
-  background:var(--marrom);color:#fff;border:1px solid var(--amarelo);
-  padding:14px 24px;border-radius:14px;font-size:.87rem;font-weight:500;
-  box-shadow:0 20px 40px -18px rgba(114,82,57,.55);
-  z-index:200;transition:transform .4s cubic-bezier(.4,0,.2,1);
-  max-width:90vw;text-align:center;
-}
-.toast.show{transform:translate(-50%,0)}
+
 
 /* ---------- RESPONSIVO ---------- */
 @media (max-width:1120px){
@@ -645,8 +643,7 @@ section{padding:88px 0;position:relative}
 
   .hero-slider-wrap{
     height:300px;
-    margin:0 18px;
-    border-radius:18px;
+    
     overflow:hidden;
   }
   .slide-caption{bottom:22px;left:20px;right:20px}
