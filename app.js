@@ -246,4 +246,34 @@
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
 
+  /* -------- abas de jogos (Amistosos / Campeonatos) -------- */
+var jogosTabs = document.getElementById('jogos-tabs');
+if (jogosTabs) {
+  var tabBtns = jogosTabs.querySelectorAll('button[data-tab]');
+  var tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.dataset.tab;
+
+      tabBtns.forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      tabPanels.forEach(function (p) {
+        var isTarget = p.dataset.panel === target;
+        p.classList.toggle('active', isTarget);
+        if (isTarget) {
+          // garante que os .reveal do painel apareçam imediatamente
+          p.querySelectorAll('.reveal').forEach(function (el) {
+            el.classList.add('visible');
+          });
+        }
+      });
+    });
+  });
+}
 })();

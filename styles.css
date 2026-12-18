@@ -189,7 +189,8 @@ section{padding:88px 0;position:relative}
 .hero-slider-wrap{
   position:relative;width:100%;
   height:clamp(360px,55vh,580px);
-  overflow:hidden;background:#1A120C;
+  overflow:hidden;
+  background:#1A120C;
 }
 .hero-slider{
   position:relative;
@@ -200,7 +201,9 @@ section{padding:88px 0;position:relative}
   position:absolute;inset:0;
   opacity:0;pointer-events:none;
   transition:opacity .7s ease;
-  background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
 }
 .slide.active{opacity:1;pointer-events:auto}
 .slide::after{
@@ -228,7 +231,7 @@ section{padding:88px 0;position:relative}
   position:absolute;top:50%;transform:translateY(-50%);z-index:3;
   width:46px;height:46px;border-radius:50%;
   background:rgba(255,255,255,.9);color:var(--vermelho);
-  font-size:1.5rem;font-weight:700;line-height:1;
+  font-size:1.5rem;font-weight:900;
   display:grid;place-items:center;
   box-shadow:0 8px 20px -8px rgba(0,0,0,.4);
   transition:background .2s,transform .2s;
@@ -285,17 +288,30 @@ section{padding:88px 0;position:relative}
 .page-hero p{color:var(--marrom);max-width:640px;font-size:1rem}
 
 /* ---------- TABS ---------- */
+/* ---------- TABS ---------- */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
-.tabs a{
+.tabs a,
+.tabs button{
   padding:11px 20px;border-radius:999px;border:1px solid var(--borda-forte);
   font-size:.86rem;font-weight:600;color:var(--marrom);
-  background:var(--branco);transition:.22s;
+  background:var(--branco);transition:.22s;font-family:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
 }
-.tabs a:hover{border-color:var(--vermelho);color:var(--vermelho)}
-.tabs a.active{
+.tabs a:hover,
+.tabs button:hover{border-color:var(--vermelho);color:var(--vermelho)}
+.tabs a.active,
+.tabs button.active{
   background:linear-gradient(135deg,var(--vermelho-claro),var(--vermelho));
   color:#fff;border-color:transparent;
   box-shadow:0 10px 22px -14px rgba(232,42,30,.9);
+}
+
+/* painéis das abas (usados em jogos) */
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:tabFade .35s ease}
+@keyframes tabFade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
 }
 
 /* ---------- CARDS ---------- */
@@ -383,6 +399,7 @@ section{padding:88px 0;position:relative}
   color:rgba(114,82,57,.18);
 }
 .player .avatar{width:66px;height:66px;font-size:1.15rem;margin-bottom:14px}
+.player .avatar img{border-radius:50%}
 .player h3{font-size:1.02rem;margin-bottom:4px;color:var(--preto)}
 .player .pos{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--marrom);font-weight:600}
 
@@ -667,7 +684,7 @@ section{padding:88px 0;position:relative}
   .split-card{padding:34px 24px;min-height:280px}
   .brand-text strong{font-size:.72rem;letter-spacing:.02em}
   .brand-text small{font-size:.56rem;letter-spacing:.18em}
-  .hero-slider-wrap{height:240px;margin:0 14px}
+  .hero-slider-wrap{height:240px;margin:0 }
   .slide-caption{bottom:16px;left:14px;right:14px}
   .slide-caption h3{font-size:1.15rem}
   .slide-tag{font-size:.6rem;padding:4px 10px}

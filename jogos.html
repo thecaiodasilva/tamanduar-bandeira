@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jogos — Touros Rugby Clube</title>
+<link rel="icon" type="image/png" href="todo/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,25 +15,25 @@
 <header class="site-header" id="header">
   <div class="pride-stripe"></div>
   <div class="container nav">
-   <a href="index.html" class="brand">
-  <span class="brand-mark"><img src="logo.png" alt="Logo Tamanduás-Bandeira Rugby Clube"></span>
-  <span class="brand-text"><strong>Tamanduás-Bandeira</strong><small>Rugby Clube</small></span>
-</a>
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="todo/logo.png" alt="Logo Tamanduás-Bandeira Rugby Clube"></span>
+      <span class="brand-text"><strong>Tamanduás-Bandeira</strong><small>Rugby Clube</small></span>
+    </a>
     <nav class="nav-links" id="nav-links">
-  <a href="index.html">Início</a>
-  <div class="has-dropdown">
-    <a href="time.html" class="active">O Time <span class="caret">▾</span></a>
-    <div class="nav-dropdown">
-      <a href="masculina.html">Time Masculino</a>
-      <a href="feminina.html">Time Feminino</a>
-    </div>
-  </div>
-  <a href="tecnica.html">Equipe</a>
-  <a href="jogos.html">Jogos</a>
-  <a href="eventos.html">Eventos</a>
-  <a href="loja.html">Loja</a>
-  <a href="contato.html">Contato</a>
-</nav>
+      <a href="index.html">Início</a>
+      <div class="has-dropdown">
+        <a href="time.html">O Time <span class="caret">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="masculina.html">Time Masculino</a>
+          <a href="feminina.html">Time Feminino</a>
+        </div>
+      </div>
+      <a href="tecnica.html">Equipe</a>
+      <a href="jogos.html" class="active">Jogos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="loja.html">Loja</a>
+      <a href="contato.html">Contato</a>
+    </nav>
     <div class="nav-actions">
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -44,111 +46,230 @@
   <div class="container">
     <p class="eyebrow">Calendário</p>
     <h1>Jogos</h1>
-    <p>Acompanhe os próximos compromissos do clube e confira os resultados das últimas partidas.</p>
+    <p>Acompanhe os próximos compromissos do clube e confira os resultados das últimas partidas — separados por competição.</p>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <div class="jogos-grid">
-      <div class="panel reveal">
-        <div class="panel-title">Próximos jogos</div>
 
-        <div class="fixture">
-          <div class="date-box"><span class="d">12</span><span class="m">Abr</span></div>
-          <div class="fixture-info">
-            <h4>Touros RC <span class="vs">×</span> Piratas RC</h4>
-            <p>Campeonato Estadual · 15h00 · Campo Municipal</p>
-          </div>
-          <span class="tag tag-home">Em casa</span>
-        </div>
+    <!-- ABAS -->
+    <div class="tabs" id="jogos-tabs" role="tablist">
+      <button class="active" data-tab="amistosos" role="tab" aria-selected="true">Amistosos</button>
+      <button data-tab="estadual" role="tab" aria-selected="false">Campeonato Estadual</button>
+      <button data-tab="regional" role="tab" aria-selected="false">Copa Regional</button>
+    </div>
 
-        <div class="fixture">
-          <div class="date-box"><span class="d">26</span><span class="m">Abr</span></div>
-          <div class="fixture-info">
-            <h4>Titãs Rugby <span class="vs">×</span> Touros RC</h4>
-            <p>Campeonato Estadual · 16h30 · Arena Norte</p>
-          </div>
-          <span class="tag tag-away">Fora</span>
-        </div>
-
-        <div class="fixture">
-          <div class="date-box"><span class="d">10</span><span class="m">Mai</span></div>
-          <div class="fixture-info">
-            <h4>Touros RC <span class="vs">×</span> Lobos RC</h4>
-            <p>Copa Regional · 14h00 · Campo Municipal</p>
-          </div>
-          <span class="tag tag-home">Em casa</span>
-        </div>
-
-        <div class="fixture">
-          <div class="date-box"><span class="d">24</span><span class="m">Mai</span></div>
-          <div class="fixture-info">
-            <h4>Falcões RC <span class="vs">×</span> Touros RC</h4>
-            <p>Copa Regional · 15h00 · Estádio do Vale</p>
-          </div>
-          <span class="tag tag-away">Fora</span>
-        </div>
-
-        <div class="fixture">
-          <div class="date-box"><span class="d">07</span><span class="m">Jun</span></div>
-          <div class="fixture-info">
-            <h4>Touros RC <span class="vs">×</span> Jaguaras RC</h4>
-            <p>Campeonato Estadual · 15h00 · Campo Municipal</p>
-          </div>
-          <span class="tag tag-home">Em casa</span>
-        </div>
+    <!-- ============ PAINEL: AMISTOSOS ============ -->
+    <div class="tab-panel active" data-panel="amistosos">
+      <div class="section-head reveal" style="margin-bottom:32px">
+        <p class="eyebrow">Amistosos</p>
+        <h2>Jogos de preparação</h2>
+        <p>Partidas sem pontuação oficial, usadas para rodagem do elenco e integração entre os times.</p>
       </div>
 
-      <div class="panel reveal">
-        <div class="panel-title">Últimos resultados</div>
+      <div class="jogos-grid">
+        <div class="panel reveal">
+          <div class="panel-title">Próximos amistosos</div>
 
-        <div class="result">
-          <div class="badge-wl win">V</div>
-          <div class="result-info">
-            <h4>Touros RC × Jaguaras RC</h4>
-            <p>22 Mar · Campeonato Estadual</p>
+          <div class="fixture">
+            <div class="date-box"><span class="d">15</span><span class="m">Jun</span></div>
+            <div class="fixture-info">
+              <h4>Águias RC <span class="vs">×</span> Tamanduás-Bandeira</h4>
+              <p>Amistoso · 16h00 · Arena Leste</p>
+            </div>
+            <span class="tag tag-away">Fora</span>
           </div>
-          <div class="score">29 – 12</div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">29</span><span class="m">Jun</span></div>
+            <div class="fixture-info">
+              <h4>Tamanduás-Bandeira <span class="vs">×</span> Águias RC</h4>
+              <p>Amistoso · 15h00 · Campo Municipal</p>
+            </div>
+            <span class="tag tag-home">Em casa</span>
+          </div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">13</span><span class="m">Jul</span></div>
+            <div class="fixture-info">
+              <h4>Tamanduás-Bandeira <span class="vs">×</span> Jaguaras RC</h4>
+              <p>Amistoso · 10h00 · Campo Municipal</p>
+            </div>
+            <span class="tag tag-home">Em casa</span>
+          </div>
         </div>
 
-        <div class="result">
-          <div class="badge-wl loss">D</div>
-          <div class="result-info">
-            <h4>Titãs Rugby × Touros RC</h4>
-            <p>15 Mar · Campeonato Estadual</p>
-          </div>
-          <div class="score">19 – 24</div>
-        </div>
+        <div class="panel reveal">
+          <div class="panel-title">Últimos resultados</div>
 
-        <div class="result">
-          <div class="badge-wl win">V</div>
-          <div class="result-info">
-            <h4>Touros RC × Águias RC</h4>
-            <p>08 Mar · Amistoso</p>
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Águias RC</h4>
+              <p>08 Mar · Amistoso</p>
+            </div>
+            <div class="score">33 – 10</div>
           </div>
-          <div class="score">33 – 10</div>
-        </div>
 
-        <div class="result">
-          <div class="badge-wl win">V</div>
-          <div class="result-info">
-            <h4>Lobos RC × Touros RC</h4>
-            <p>01 Mar · Copa Regional</p>
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Lobos RC</h4>
+              <p>02 Fev · Amistoso</p>
+            </div>
+            <div class="score">24 – 17</div>
           </div>
-          <div class="score">17 – 21</div>
-        </div>
 
-        <div class="result">
-          <div class="badge-wl loss">D</div>
-          <div class="result-info">
-            <h4>Piratas RC × Touros RC</h4>
-            <p>22 Fev · Copa Regional</p>
+          <div class="result">
+            <div class="badge-wl loss">D</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Titãs Rugby</h4>
+              <p>19 Jan · Amistoso</p>
+            </div>
+            <div class="score">12 – 18</div>
           </div>
-          <div class="score">26 – 15</div>
         </div>
       </div>
     </div>
+
+    <!-- ============ PAINEL: CAMPEONATO ESTADUAL ============ -->
+    <div class="tab-panel" data-panel="estadual">
+      <div class="section-head reveal" style="margin-bottom:32px">
+        <p class="eyebrow">Campeonato Estadual 2026</p>
+        <h2>Competição principal</h2>
+        <p>Disputa entre os clubes do estado, com jogos de ida e volta na fase classificatória.</p>
+      </div>
+
+      <div class="jogos-grid">
+        <div class="panel reveal">
+          <div class="panel-title">Próximos jogos</div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">12</span><span class="m">Abr</span></div>
+            <div class="fixture-info">
+              <h4>Tamanduás-Bandeira <span class="vs">×</span> Piratas RC</h4>
+              <p>Campeonato Estadual · 15h00 · Campo Municipal</p>
+            </div>
+            <span class="tag tag-home">Em casa</span>
+          </div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">26</span><span class="m">Abr</span></div>
+            <div class="fixture-info">
+              <h4>Titãs Rugby <span class="vs">×</span> Tamanduás-Bandeira</h4>
+              <p>Campeonato Estadual · 16h30 · Arena Norte</p>
+            </div>
+            <span class="tag tag-away">Fora</span>
+          </div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">07</span><span class="m">Jun</span></div>
+            <div class="fixture-info">
+              <h4>Tamanduás-Bandeira <span class="vs">×</span> Jaguaras RC</h4>
+              <p>Campeonato Estadual · 15h00 · Campo Municipal</p>
+            </div>
+            <span class="tag tag-home">Em casa</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-title">Últimos resultados</div>
+
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Jaguaras RC</h4>
+              <p>22 Mar · Campeonato Estadual</p>
+            </div>
+            <div class="score">29 – 12</div>
+          </div>
+
+          <div class="result">
+            <div class="badge-wl loss">D</div>
+            <div class="result-info">
+              <h4>Titãs Rugby × Tamanduás-Bandeira</h4>
+              <p>15 Mar · Campeonato Estadual</p>
+            </div>
+            <div class="score">19 – 24</div>
+          </div>
+
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Piratas RC</h4>
+              <p>09 Mar · Campeonato Estadual</p>
+            </div>
+            <div class="score">27 – 14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PAINEL: COPA REGIONAL ============ -->
+    <div class="tab-panel" data-panel="regional">
+      <div class="section-head reveal" style="margin-bottom:32px">
+        <p class="eyebrow">Copa Regional 2026</p>
+        <h2>Torneio regional</h2>
+        <p>Competição de caráter eliminatório entre clubes da região metropolitana.</p>
+      </div>
+
+      <div class="jogos-grid">
+        <div class="panel reveal">
+          <div class="panel-title">Próximos jogos</div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">10</span><span class="m">Mai</span></div>
+            <div class="fixture-info">
+              <h4>Tamanduás-Bandeira <span class="vs">×</span> Lobos RC</h4>
+              <p>Copa Regional · 14h00 · Campo Municipal</p>
+            </div>
+            <span class="tag tag-home">Em casa</span>
+          </div>
+
+          <div class="fixture">
+            <div class="date-box"><span class="d">24</span><span class="m">Mai</span></div>
+            <div class="fixture-info">
+              <h4>Falcões RC <span class="vs">×</span> Tamanduás-Bandeira</h4>
+              <p>Copa Regional · 15h00 · Estádio do Vale</p>
+            </div>
+            <span class="tag tag-away">Fora</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-title">Últimos resultados</div>
+
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Lobos RC × Tamanduás-Bandeira</h4>
+              <p>01 Mar · Copa Regional</p>
+            </div>
+            <div class="score">17 – 21</div>
+          </div>
+
+          <div class="result">
+            <div class="badge-wl loss">D</div>
+            <div class="result-info">
+              <h4>Piratas RC × Tamanduás-Bandeira</h4>
+              <p>22 Fev · Copa Regional</p>
+            </div>
+            <div class="score">26 – 15</div>
+          </div>
+
+          <div class="result">
+            <div class="badge-wl win">V</div>
+            <div class="result-info">
+              <h4>Tamanduás-Bandeira × Falcões RC</h4>
+              <p>08 Fev · Copa Regional</p>
+            </div>
+            <div class="score">22 – 19</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -180,15 +301,16 @@
   </div>
 </section>
 
+
 <footer class="footer">
   <div class="pride-stripe"></div>
   <div class="container">
     <div class="footer-grid">
       <div>
-       <a href="index.html" class="brand" style="margin-bottom:18px">
-  <span class="brand-mark"><img src="logo.png" alt="Logo Tamanduás-Bandeira Rugby Clube"></span>
-  <span class="brand-text"><strong>Tamanduás-Bandeira</strong><small>Rugby Clube</small></span>
-  </a>
+        <a href="index.html" class="brand" style="margin-bottom:18px">
+          <span class="brand-mark"><img src="todo/logo.png" alt="Logo Tamanduás-Bandeira Rugby Clube"></span>
+          <span class="brand-text"><strong>Tamanduás-Bandeira</strong><small>Rugby Clube</small></span>
+        </a>
         <p>Formando atletas e pessoas desde 2014. Rugby para todos, dentro e fora de campo.</p>
       </div>
       <div>
@@ -203,7 +325,7 @@
       <div>
         <h4>Contato</h4>
         <ul>
-          <li><a href="mailto:contato@tourosrugby.com">contato@tourosrugby.com</a></li>
+          <li><a href="mailto:contato@tamanduasbandeira.com">contato@tamanduasbandeira.com</a></li>
           <li><a href="tel:+5500912345678">(00) 91234-5678</a></li>
           <li><a href="loja.html">Loja oficial</a></li>
           <li><a href="contato.html">Seja patrocinador</a></li>
@@ -211,13 +333,13 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="ano"></span> Touros Rugby Clube. Todos os direitos reservados.</span>
+      <span>© <span id="ano"></span> Tamanduás-Bandeira Rugby Clube. Todos os direitos reservados.</span>
       <span>Feito com paixão pelo rugby 🏉</span>
     </div>
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
+
 <script src="app.js"></script>
 </body>
 </html>
