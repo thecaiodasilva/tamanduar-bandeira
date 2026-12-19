@@ -18,10 +18,27 @@
       var open = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+
     navLinks.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
+      a.addEventListener('click', function (e) {
+        var isDropdownTrigger =
+          a.parentElement &&
+          a.parentElement.classList.contains('has-dropdown') &&
+          a === a.parentElement.querySelector(':scope > a');
+
+        // No mobile, clicar em "O Time" só abre/fecha o submenu
+        if (isDropdownTrigger && window.innerWidth <= 980) {
+          e.preventDefault();
+          a.parentElement.classList.toggle('open');
+          return;
+        }
+
+        // Qualquer outro link fecha o menu mobile e reseta os submenus
         navLinks.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
+        navLinks.querySelectorAll('.has-dropdown.open').forEach(function (d) {
+          d.classList.remove('open');
+        });
       });
     });
   }
@@ -247,33 +264,33 @@
   if (ano) ano.textContent = new Date().getFullYear();
 
   /* -------- abas de jogos (Amistosos / Campeonatos) -------- */
-var jogosTabs = document.getElementById('jogos-tabs');
-if (jogosTabs) {
-  var tabBtns = jogosTabs.querySelectorAll('button[data-tab]');
-  var tabPanels = document.querySelectorAll('.tab-panel');
+  var jogosTabs = document.getElementById('jogos-tabs');
+  if (jogosTabs) {
+    var tabBtns = jogosTabs.querySelectorAll('button[data-tab]');
+    var tabPanels = document.querySelectorAll('.tab-panel');
 
-  tabBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var target = btn.dataset.tab;
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.dataset.tab;
 
-      tabBtns.forEach(function (b) {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
+        tabBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
 
-      tabPanels.forEach(function (p) {
-        var isTarget = p.dataset.panel === target;
-        p.classList.toggle('active', isTarget);
-        if (isTarget) {
-          // garante que os .reveal do painel apareçam imediatamente
-          p.querySelectorAll('.reveal').forEach(function (el) {
-            el.classList.add('visible');
-          });
-        }
+        tabPanels.forEach(function (p) {
+          var isTarget = p.dataset.panel === target;
+          p.classList.toggle('active', isTarget);
+          if (isTarget) {
+            // garante que os .reveal do painel apareçam imediatamente
+            p.querySelectorAll('.reveal').forEach(function (el) {
+              el.classList.add('visible');
+            });
+          }
+        });
       });
     });
-  });
-}
+  }
 })();
