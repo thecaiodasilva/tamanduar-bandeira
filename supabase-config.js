@@ -31,13 +31,14 @@ async function cadastrarMembro(nome, email, senha, telefone = '', apelido = '') 
     return { ok: false, error: error.message };
   }
 
-  // Atualiza telefone e apelido se o usuário já tiver sessão ativa
-  if (data.user && (telefone || apelido)) {
-    await supabaseClient
-      .from('profiles')
-      .update({ telefone, apelido })
-      .eq('id', data.user.id);
-  }
+  
+  // Atualiza telefone e apelido somente se o usuário já tiver sessão ativa
+if (data.session && data.user && (telefone || apelido)) {
+  await supabaseClient
+    .from('profiles')
+    .update({ telefone, apelido })
+    .eq('id', data.user.id);
+}
 
   return { ok: true, user: data.user };
 }
