@@ -234,3 +234,103 @@ async function listarPedidos() {
   }
   return data;
 }
+// =========================================================================
+// 5. ÁREA DE MEMBROS (LOJA ATLETA, TRANSPARÊNCIA, TREINOS E MURAL)
+// =========================================================================
+
+// Lista produtos separando loja pública (false) da lojinha de atletas (true)
+async function listarProdutosPorTipo(apenasMembros = false) {
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .eq('ativo', true)
+    .eq('apenas_membros', apenasMembros)
+    .order('nome', { ascending: true });
+
+  if (error) {
+    console.error('Erro ao carregar produtos:', error.message);
+    return [];
+  }
+  return data;
+}
+
+// --- Transparência Financeira ---
+async function listarTransparencia() {
+  const { data, error } = await supabaseClient
+    .from('transparencia')
+    .select('*')
+    .order('data_referencia', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar transparência:', error.message);
+    return [];
+  }
+  return data;
+}
+
+// --- Treinos e Presenças ---
+async function listarTreinosComPresencas() {
+  const { data, error } = await supabaseClient
+    .from('treinos')
+    .select('*, presencas(*)')
+    .order('data_treino', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar treinos:', error.message);
+    return [];
+  }
+  return data;
+}
+
+async function marcarMinhaPresenca(treinoId, status) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return { ok: false, error: 'Faça login primeiro.' };
+
+  const { error } = await supabaseClient
+    .from('presencas')
+    .upsert(
+      { treino_id: treinoId, user_id: user.id, status, atualizado_em: new Date().toISOString() },
+      { onConflict: 'treino_id,user_id' }
+    );
+
+  if (error) {
+    console.error('Erro ao marcar presença:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
+}
+
+// --- Mural de Mensagens ---
+async function listarMensagens() {
+  const { data, error } = await supabaseClient
+    .from('mensagens')
+    .select('*')
+    .order('fixado', { ascending: false })
+    .order('criado_em', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar mensagens:', error.message);
+    return [];
+  }
+  return data;
+}
+
+async function enviarMensagem(titulo, conteudo) {
+  const perfil = await obterMeuPerfil();
+  if (!perfil) return { ok: false, error: 'Faça login primeiro.' };
+
+  const { error } = await supabaseClient
+    .from('mensagens')
+    .insert({
+      user_id: perfil.id,
+      autor_nome: perfil.apelido || perfil.nome || 'Atleta',
+      titulo: titulo.trim() || null,
+      conteudo: conteudo.trim()
+    });
+
+  if (error) {
+    console.error('Erro ao enviar mensagem:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
+}

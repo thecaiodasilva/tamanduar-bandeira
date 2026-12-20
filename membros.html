@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área de Membros — Tamanduás-Bandeira Rugby Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stylemembros.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="pride-stripe"></div>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <img src="todo/logo.png" alt="Tamanduás-Bandeira Rugby Clube" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">
+          <strong>Tamanduás-Bandeira</strong>
+          <small>Rugby Clube</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="admin.html" id="navAdmin" class="btn btn-light btn-sm hidden">Painel Admin</a>
+        <a href="index.html" class="btn btn-light btn-sm">Voltar ao site</a>
+        <button type="button" class="btn btn-light btn-sm" onclick="sair()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="membros-main">
+    <div class="container">
+      <!-- Tela de bloqueio para apoiadores / deslogados -->
+      <div id="accessDenied" class="panel access-denied hidden">
+        <h2>Acesso exclusivo para atletas</h2>
+        <p>Esta área é reservada para atletas aprovados pela diretoria do Tamanduás-Bandeira Rugby Clube.</p>
+        <div class="denied-actions">
+          <a href="login.html" class="btn btn-primary">Ir para Minha Conta</a>
+          <a href="index.html" class="btn btn-ghost">Voltar à Loja Pública</a>
+        </div>
+      </div>
+
+      <!-- Conteúdo principal -->
+      <div id="membrosContent" class="hidden">
+        <div class="membros-head">
+          <div>
+            <span class="eyebrow">Portal do Atleta</span>
+            <h1>Área de Membros</h1>
+            <p id="memberGreeting"></p>
+          </div>
+          <span id="memberBadge" class="role-badge atleta">atleta</span>
+        </div>
+
+        <!-- Abas -->
+        <div class="tabs membros-tabs">
+          <button type="button" class="active" data-tab="loja" onclick="trocarAbaMembro('loja')">Lojinha do Atleta</button>
+          <button type="button" data-tab="transparencia" onclick="trocarAbaMembro('transparencia')">Transparência</button>
+          <button type="button" data-tab="treinos" onclick="trocarAbaMembro('treinos')">Treinos e Presença</button>
+          <button type="button" data-tab="mural" onclick="trocarAbaMembro('mural')">Mural de Mensagens</button>
+        </div>
+
+        <!-- 1. LOJINHA EXCLUSIVA DE ATLETAS -->
+        <section id="sec-loja" class="tab-section">
+          <div class="panel">
+            <div class="panel-head-row">
+              <h2 class="panel-title" style="margin-bottom:0;">Lojinha Exclusiva dos Atletas</h2>
+              <div class="cart-summary">
+                <span id="cartCount">0 itens</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="finalizarPedidoAtleta()">Finalizar pedido</button>
+              </div>
+            </div>
+            <p class="panel-sub">Uniformes, itens de treino e produtos com valor exclusivo para o elenco.</p>
+            <div id="gridProdutosAtleta" class="products-grid">
+              <p class="muted">Carregando produtos...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TRANSPARÊNCIA FINANCEIRA -->
+        <section id="sec-transparencia" class="tab-section hidden">
+          <div class="kpi-grid">
+            <div class="panel kpi-card">
+              <small>Total de Entradas</small>
+              <strong id="kpiEntradas" class="valor-entrada">R$ 0,00</strong>
+            </div>
+            <div class="panel kpi-card">
+              <small>Total de Gastos</small>
+              <strong id="kpiGastos" class="valor-gasto">R$ 0,00</strong>
+            </div>
+            <div class="panel kpi-card">
+              <small>Saldo Atual</small>
+              <strong id="kpiSaldo">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="panel table-wrap">
+            <h2 class="panel-title">Movimentações do Clube</h2>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Tipo</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Valor</th>
+                  <th>Comprovante</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyTransparencia">
+                <tr><td colspan="6">Carregando movimentações...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. TREINOS E PRESENÇA -->
+        <section id="sec-treinos" class="tab-section hidden">
+          <div class="panel">
+            <h2 class="panel-title">Agenda de Treinos e Confirmação</h2>
+            <p class="panel-sub">Confirme sua presença nos próximos treinos para ajudar a comissão técnica no planejamento.</p>
+            <div id="listaTreinos" class="treinos-list">
+              <p class="muted">Carregando treinos...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MURAL DE MENSAGENS -->
+        <section id="sec-mural" class="tab-section hidden">
+          <div class="panel">
+            <h2 class="panel-title">Enviar recado no mural</h2>
+            <form id="formMensagem" class="form" onsubmit="handleEnviarMensagem(event)">
+              <div class="field">
+                <label for="msgTitulo">Assunto (opcional)</label>
+                <input type="text" id="msgTitulo" placeholder="Ex.: Carona para o CERET, Dúvida sobre uniforme...">
+              </div>
+              <div class="field">
+                <label for="msgConteudo">Mensagem</label>
+                <textarea id="msgConteudo" rows="3" required placeholder="Escreva sua mensagem para o time..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Publicar no mural</button>
+            </form>
+          </div>
+
+          <div id="listaMensagens" class="mural-list">
+            <p class="muted">Carregando mensagens...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="pride-stripe"></div>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© Tamanduás-Bandeira Rugby Clube</span>
+        <span>Área de Membros</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="membros.js"></script>
+</body>
+</html>

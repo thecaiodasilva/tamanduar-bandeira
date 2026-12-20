@@ -1,0 +1,219 @@
+body {
+  background: var(--fundo-alt);
+}
+.membros-main {
+  padding: 118px 0 88px;
+  min-height: 100vh;
+}
+.membros-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.membros-head h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  text-transform: uppercase;
+}
+.membros-head p {
+  color: var(--marrom);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+.membros-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.panel-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.panel-sub {
+  color: var(--marrom);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+.cart-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.product-card {
+  background: var(--fundo-suave);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.product-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.product-desc {
+  font-size: 0.85rem;
+  color: var(--marrom);
+}
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kpi-card small {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--marrom);
+  font-weight: 700;
+}
+.kpi-card strong {
+  font-size: 1.5rem;
+  font-family: 'Oswald', sans-serif;
+}
+.valor-entrada { color: #00661e; }
+.valor-gasto { color: var(--vermelho); }
+.table-wrap { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.9rem;
+}
+.data-table th {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marrom);
+}
+.link-comp {
+  color: var(--vermelho);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.treinos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.treino-card {
+  background: var(--fundo-suave);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.treino-info h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.treino-info p {
+  font-size: 0.88rem;
+  color: var(--marrom);
+}
+.confirm-count {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #00661e;
+}
+.treino-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mural-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+.msg-card.fixada {
+  border-left: 4px solid var(--amarelo);
+}
+.msg-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--marrom);
+  margin-bottom: 6px;
+}
+.msg-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.role-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.role-badge.atleta, .role-badge.membro {
+  background: rgba(0, 128, 38, 0.1);
+  color: #00661e;
+  border: 1px solid rgba(0, 128, 38, 0.3);
+}
+.role-badge.admin {
+  background: rgba(232, 42, 30, 0.1);
+  color: var(--vermelho);
+  border: 1px solid rgba(232, 42, 30, 0.3);
+}
+.access-denied {
+  max-width: 520px;
+  margin: 60px auto 0;
+  text-align: center;
+  padding: 44px 32px;
+}
+.access-denied h2 { color: var(--vermelho); margin-bottom: 10px; }
+.access-denied p { color: var(--marrom); margin-bottom: 24px; }
+.denied-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.muted { color: var(--marrom); font-size: 0.9rem; }
+.hidden { display: none !important; }
