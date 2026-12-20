@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso de Membros — Tamanduás-Bandeira Rugby Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stylelogin.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="pride-stripe"></div>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <img src="todo/logo.png" alt="Tamanduás-Bandeira Rugby Clube" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">
+          <strong>Tamanduás-Bandeira</strong>
+          <small>Rugby Clube</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-light btn-sm">Voltar ao site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-card-body">
+        <div class="auth-head">
+          <span class="eyebrow">Área Exclusiva</span>
+          <h1>Acesso de Membros</h1>
+          <p>Entre na sua conta ou solicite acesso à diretoria</p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <!-- Área de Login / Cadastro -->
+        <div id="authSection">
+          <div class="tabs auth-tabs">
+            <button type="button" class="active" id="tabLogin" onclick="trocarAba('login')">Entrar</button>
+            <button type="button" id="tabCadastro" onclick="trocarAba('cadastro')">Cadastrar</button>
+          </div>
+
+          <!-- Formulário de Login -->
+          <form id="formLogin" class="form" onsubmit="handleLogin(event)">
+            <div class="field">
+              <label for="loginEmail">E-mail</label>
+              <input type="email" id="loginEmail" required placeholder="seu@email.com">
+            </div>
+            <div class="field">
+              <label for="loginSenha">Senha</label>
+              <input type="password" id="loginSenha" required placeholder="Sua senha">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+          </form>
+
+          <!-- Formulário de Cadastro -->
+          <form id="formCadastro" class="form hidden" onsubmit="handleCadastro(event)">
+            <div class="field">
+              <label for="cadNome">Nome completo</label>
+              <input type="text" id="cadNome" required placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label for="cadApelido">Apelido no time</label>
+              <input type="text" id="cadApelido" placeholder="Ex.: Caio, Lucas...">
+            </div>
+            <div class="field">
+              <label for="cadTelefone">Telefone / WhatsApp</label>
+              <input type="tel" id="cadTelefone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="field">
+              <label for="cadEmail">E-mail</label>
+              <input type="email" id="cadEmail" required placeholder="seu@email.com">
+            </div>
+            <div class="field">
+              <label for="cadSenha">Senha</label>
+              <input type="password" id="cadSenha" required minlength="6" placeholder="Mínimo 6 caracteres">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+          </form>
+        </div>
+
+        <!-- Área Logada -->
+        <div id="loggedSection" class="hidden status-box">
+          <h2 id="userGreeting"></h2>
+          <span id="userBadge" class="role-badge"></span>
+          <p id="statusMsg"></p>
+
+          <div class="status-actions">
+            <button type="button" id="btnAdmin" class="btn btn-primary btn-block hidden" onclick="window.location.href='admin.html'">
+              Abrir Painel Admin
+            </button>
+            <button type="button" class="btn btn-ghost btn-block" onclick="handleLogout()">
+              Sair da conta
+            </button>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <a href="index.html" class="back-link">← Voltar para a página inicial</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const alertBox = document.getElementById('alertBox');
+
+    function mostrarAlerta(msg, tipo = 'error') {
+      alertBox.textContent = msg;
+      alertBox.className = 'alert ' + tipo;
+    }
+
+    function limparAlerta() {
+      alertBox.className = 'alert';
+      alertBox.textContent = '';
+    }
+
+    function trocarAba(aba) {
+      limparAlerta();
+      const isLogin = aba === 'login';
+      document.getElementById('tabLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabCadastro').classList.toggle('active', !isLogin);
+      document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+      document.getElementById('formCadastro').classList.toggle('hidden', isLogin);
+    }
+
+    function exibirAreaLogada(perfil) {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('loggedSection').classList.remove('hidden');
+
+      document.getElementById('userGreeting').textContent = `Olá, ${perfil.nome}!`;
+      const badge = document.getElementById('userBadge');
+      badge.textContent = perfil.role;
+      badge.className = 'role-badge ' + perfil.role;
+
+      const statusMsg = document.getElementById('statusMsg');
+      const btnAdmin = document.getElementById('btnAdmin');
+
+      if (perfil.role === 'pendente') {
+        statusMsg.textContent = 'Cadastro em análise pela diretoria. Assim que seu perfil for aprovado, você terá acesso completo de membro.';
+        btnAdmin.classList.add('hidden');
+      } else if (perfil.role === 'admin') {
+        statusMsg.textContent = 'Você tem acesso de administrador para aprovar membros e acompanhar pedidos da loja.';
+        btnAdmin.classList.remove('hidden');
+      } else {
+        statusMsg.textContent = 'Seu cadastro está aprovado! Você já pode acessar a área de membros e a loja do clube.';
+        btnAdmin.classList.add('hidden');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      limparAlerta();
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+
+      const res = await fazerLogin(email, senha);
+      if (!res.ok) {
+        mostrarAlerta('Erro ao entrar: ' + res.error, 'error');
+        return;
+      }
+      if (res.perfil) {
+        exibirAreaLogada(res.perfil);
+      } else {
+        mostrarAlerta('Login feito, mas seu perfil não foi encontrado no banco.', 'warning');
+      }
+    }
+
+    async function handleCadastro(e) {
+      e.preventDefault();
+      limparAlerta();
+      const nome = document.getElementById('cadNome').value.trim();
+      const apelido = document.getElementById('cadApelido').value.trim();
+      const telefone = document.getElementById('cadTelefone').value.trim();
+      const email = document.getElementById('cadEmail').value.trim();
+      const senha = document.getElementById('cadSenha').value;
+
+      const res = await cadastrarMembro(nome, email, senha, telefone, apelido);
+      if (!res.ok) {
+        mostrarAlerta('Erro ao cadastrar: ' + res.error, 'error');
+        return;
+      }
+
+      mostrarAlerta('Cadastro realizado! Verifique seu e-mail (se a confirmação estiver ativada) e faça login. Seu perfil entrará como pendente para aprovação.', 'success');
+      trocarAba('login');
+    }
+
+    async function handleLogout() {
+      await fazerLogout();
+      document.getElementById('loggedSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+      limparAlerta();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const perfil = await obterMeuPerfil();
+      if (perfil) {
+        exibirAreaLogada(perfil);
+      }
+    });
+  </script>
+</body>
+</html>

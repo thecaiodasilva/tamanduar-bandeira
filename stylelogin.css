@@ -1,0 +1,141 @@
+.auth-page {
+      min-height: calc(100vh - 78px);
+      padding: 132px 24px 88px;
+      background: var(--fundo-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra-card);
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      position: relative;
+    }
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--pride);
+    }
+    .auth-card-body {
+      padding: 36px 32px;
+    }
+    .auth-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-head .eyebrow {
+      justify-content: center;
+    }
+    .auth-head .eyebrow::before {
+      display: none;
+    }
+    .auth-head h1 {
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .auth-head p {
+      font-size: 0.92rem;
+      color: var(--marrom);
+    }
+    .auth-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      display: none;
+      line-height: 1.45;
+    }
+    .alert.error {
+      display: block;
+      background: rgba(232, 42, 30, 0.08);
+      border: 1px solid rgba(232, 42, 30, 0.35);
+      color: var(--vermelho-escuro);
+    }
+    .alert.success {
+      display: block;
+      background: rgba(0, 128, 38, 0.08);
+      border: 1px solid rgba(0, 128, 38, 0.3);
+      color: #005a1b;
+    }
+    .alert.warning {
+      display: block;
+      background: rgba(246, 204, 13, 0.22);
+      border: 1px solid rgba(246, 204, 13, 0.7);
+      color: #7A5E00;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .status-box {
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+    .status-box h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+    .status-box p {
+      color: var(--marrom);
+      font-size: 0.93rem;
+      margin: 14px 0 22px;
+    }
+    .role-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .role-badge.pendente {
+      background: rgba(246, 204, 13, 0.22);
+      color: #7A5E00;
+      border: 1px solid rgba(246, 204, 13, 0.7);
+    }
+    .role-badge.membro {
+      background: rgba(0, 128, 38, 0.1);
+      color: #00661e;
+      border: 1px solid rgba(0, 128, 38, 0.3);
+    }
+    .role-badge.admin {
+      background: rgba(232, 42, 30, 0.1);
+      color: var(--vermelho);
+      border: 1px solid rgba(232, 42, 30, 0.3);
+    }
+    .status-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 22px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--marrom);
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: var(--vermelho);
+    }
+    @media (max-width: 640px) {
+      .auth-page { padding: 112px 18px 56px; }
+      .auth-card-body { padding: 28px 20px; }
+    }

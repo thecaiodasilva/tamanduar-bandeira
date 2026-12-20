@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin — Tamanduás-Bandeira Rugby Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styleadmin.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="pride-stripe"></div>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <img src="todo/logo.png" alt="Tamanduás-Bandeira Rugby Clube" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text">
+          <strong>Tamanduás-Bandeira</strong>
+          <small>Rugby Clube</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-light btn-sm">Voltar ao site</a>
+        <button type="button" class="btn btn-light btn-sm" onclick="sair()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div id="accessDenied" class="panel access-denied hidden">
+        <h2>Acesso restrito</h2>
+        <p>Esta página é exclusiva para administradores do Tamanduás-Bandeira Rugby Clube.</p>
+        <a href="login.html" class="btn btn-primary">Ir para o Login</a>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Gestão do Clube</span>
+            <h1>Painel Administrativo</h1>
+            <p id="adminName"></p>
+          </div>
+          <a href="login.html" class="btn btn-ghost btn-sm">Minha conta</a>
+        </div>
+
+        <!-- Tabela de Membros e Aprovação -->
+        <div class="panel admin-panel">
+          <h2 class="panel-title">Membros e Aprovação</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Perfil</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMembros">
+              <tr><td colspan="5">Carregando membros...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tabela de Pedidos -->
+        <div class="panel admin-panel">
+          <h2 class="panel-title">Pedidos da Loja</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Itens</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPedidos">
+              <tr><td colspan="4">Carregando pedidos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="pride-stripe"></div>
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>© Tamanduás-Bandeira Rugby Clube</span>
+        <span>Painel Administrativo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    async function carregarMembros() {
+      const membros = await listarMembros();
+      const tbody = document.getElementById('tbodyMembros');
+
+      if (!membros.length) {
+        tbody.innerHTML = '<tr><td colspan="5">Nenhum membro encontrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = membros.map(m => {
+        const acoes = [];
+        if (m.role === 'pendente') {
+          acoes.push(`<button type="button" class="btn btn-approve btn-sm" onclick="mudarRole('${m.id}', 'membro')">Aprovar</button>`);
+        }
+        if (m.role === 'membro') {
+          acoes.push(`<button type="button" class="btn btn-ghost btn-sm" onclick="mudarRole('${m.id}', 'admin')">Tornar Admin</button>`);
+        }
+        if (m.role === 'admin') {
+          acoes.push(`<span style="color:var(--bege);font-size:0.8rem;font-weight:600;">Administrador</span>`);
+        }
+
+        return `
+          <tr>
+            <td><strong>${m.nome || '-'}</strong>${m.apelido ? ` (${m.apelido})` : ''}</td>
+            <td>${m.email || '-'}</td>
+            <td>${m.telefone || '-'}</td>
+            <td><span class="role-badge ${m.role}">${m.role}</span></td>
+            <td>${acoes.join(' ')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function mudarRole(userId, novoRole) {
+      const res = await alterarPerfilMembro(userId, novoRole);
+      if (!res.ok) {
+        alert('Erro ao atualizar perfil: ' + res.error);
+        return;
+      }
+      await carregarMembros();
+    }
+
+    async function carregarPedidos() {
+      const pedidos = await listarPedidos();
+      const tbody = document.getElementById('tbodyPedidos');
+
+      if (!pedidos.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Nenhum pedido registrado.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = pedidos.map(p => {
+        const dataFmt = p.criado_em ? new Date(p.criado_em).toLocaleDateString('pt-BR') : '-';
+        const totalFmt = `R$ ${Number(p.total || 0).toFixed(2).replace('.', ',')}`;
+        const itens = (p.order_items || [])
+          .map(i => `${i.quantidade}x ${i.products?.nome || 'Produto'}`)
+          .join(', ') || '-';
+
+        return `
+          <tr>
+            <td>${dataFmt}</td>
+            <td><span class="role-badge ${p.status}">${p.status.replace('_', ' ')}</span></td>
+            <td><strong>${totalFmt}</strong></td>
+            <td>${itens}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function sair() {
+      await fazerLogout();
+      window.location.href = 'login.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const perfil = await obterMeuPerfil();
+      if (!perfil || perfil.role !== 'admin') {
+        document.getElementById('accessDenied').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('adminName').textContent = `Logado como: ${perfil.nome}`;
+      document.getElementById('adminContent').classList.remove('hidden');
+
+      await Promise.all([carregarMembros(), carregarPedidos()]);
+    });
+  </script>
+</body>
+</html>
