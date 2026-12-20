@@ -1,3 +1,23 @@
+function formatarMoeda(valor) {
+  return `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
+}
+
+function formatarData(dataStr) {
+  if (!dataStr) return '-';
+  const partes = dataStr.split('T')[0].split('-');
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataStr;
+}
+
+function trocarAbaAdmin(aba) {
+  document.querySelectorAll('.admin-tabs button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === aba);
+  });
+  document.querySelectorAll('.adm-section').forEach(sec => {
+    sec.classList.toggle('hidden', sec.id !== `adm-${aba}`);
+  });
+}
+
+// --- 1. Membros ---
 async function carregarMembros() {
   const membros = await listarMembros();
   const tbody = document.getElementById('tbodyMembros');
@@ -9,7 +29,6 @@ async function carregarMembros() {
 
   tbody.innerHTML = membros.map(m => {
     const acoes = [];
-
     if (m.role === 'apoiador' || m.role === 'pendente') {
       acoes.push(`<button type="button" class="btn btn-approve btn-sm" onclick="mudarRole('${m.id}', 'atleta')">Tornar Atleta</button>`);
     }
@@ -33,57 +52,194 @@ async function carregarMembros() {
   }).join('');
 }
 
-    async function mudarRole(userId, novoRole) {
-      const res = await alterarPerfilMembro(userId, novoRole);
-      if (!res.ok) {
-        alert('Erro ao atualizar perfil: ' + res.error);
-        return;
-      }
-      await carregarMembros();
-    }
+async function mudarRole(userId, novoRole) {
+  const res = await alterarPerfilMembro(userId, novoRole);
+  if (!res.ok) {
+    alert('Erro ao atualizar perfil: ' + res.error);
+    return;
+  }
+  await carregarMembros();
+}
 
-    async function carregarPedidos() {
-      const pedidos = await listarPedidos();
-      const tbody = document.getElementById('tbodyPedidos');
+// --- 2. Pedidos ---
+async function carregarPedidos() {
+  const pedidos = await listarPedidos();
+  const tbody = document.getElementById('tbodyPedidos');
 
-      if (!pedidos.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Nenhum pedido registrado.</td></tr>';
-        return;
-      }
+  if (!pedidos.length) {
+    tbody.innerHTML = '<tr><td colspan="5">Nenhum pedido registrado.</td></tr>';
+    return;
+  }
 
-      tbody.innerHTML = pedidos.map(p => {
-        const dataFmt = p.criado_em ? new Date(p.criado_em).toLocaleDateString('pt-BR') : '-';
-        const totalFmt = `R$ ${Number(p.total || 0).toFixed(2).replace('.', ',')}`;
-        const itens = (p.order_items || [])
-          .map(i => `${i.quantidade}x ${i.products?.nome || 'Produto'}`)
-          .join(', ') || '-';
+  const opcoes = [
+    ['aguardando_pagamento', 'Aguardando pagamento'],
+    ['pago', 'Pago'],
+    ['em_producao', 'Em produção'],
+    ['entregue', 'Entregue'],
+    ['cancelado', 'Cancelado']
+  ];
 
-        return `
-          <tr>
-            <td>${dataFmt}</td>
-            <td><span class="role-badge ${p.status}">${p.status.replace('_', ' ')}</span></td>
-            <td><strong>${totalFmt}</strong></td>
-            <td>${itens}</td>
-          </tr>
-        `;
-      }).join('');
-    }
+  tbody.innerHTML = pedidos.map(p => {
+    const itens = (p.order_items || [])
+      .map(i => `${i.quantidade}x ${i.products?.nome || 'Produto'}`)
+      .join(', ') || '-';
 
-    async function sair() {
-      await fazerLogout();
-      window.location.href = 'login.html';
-    }
+    return `
+      <tr>
+        <td>${formatarData(p.criado_em)}</td>
+        <td><span class="role-badge ${p.status}">${p.status.replace('_', ' ')}</span></td>
+        <td><strong>${formatarMoeda(p.total)}</strong></td>
+        <td>${itens}</td>
+        <td>
+          <select class="status-select" onchange="mudarStatusPedido('${p.id}', this.value)">
+            ${opcoes.map(([val, label]) =>
+              `<option value="${val}" ${p.status === val ? 'selected' : ''}>${label}</option>`
+            ).join('')}
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
 
-    window.addEventListener('DOMContentLoaded', async () => {
-      const perfil = await obterMeuPerfil();
-      if (!perfil || perfil.role !== 'admin') {
-        document.getElementById('accessDenied').classList.remove('hidden');
-        return;
-      }
+async function mudarStatusPedido(orderId, novoStatus) {
+  const res = await atualizarStatusPedido(orderId, novoStatus);
+  if (!res.ok) {
+    alert('Erro ao atualizar status do pedido: ' + res.error);
+    return;
+  }
+  await carregarPedidos();
+}
 
-      document.getElementById('adminName').textContent = `Logado como: ${perfil.nome}`;
-      document.getElementById('adminContent').classList.remove('hidden');
+// --- 3. Transparência ---
+async function carregarAdmTransparencia() {
+  const itens = await listarTransparencia();
+  const tbody = document.getElementById('tbodyAdmTransparencia');
 
-      await Promise.all([carregarMembros(), carregarPedidos()]);
-    });
-  
+  if (!itens.length) {
+    tbody.innerHTML = '<tr><td colspan="6">Nenhum lançamento registrado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = itens.map(i => `
+    <tr>
+      <td>${formatarData(i.data_referencia)}</td>
+      <td><span class="role-badge ${i.tipo === 'entrada' ? 'atleta' : 'admin'}">${i.tipo}</span></td>
+      <td><strong>${i.descricao}</strong></td>
+      <td>${i.categoria || '-'}</td>
+      <td><strong>${formatarMoeda(i.valor)}</strong></td>
+      <td>
+        <button type="button" class="btn btn-light btn-sm" onclick="removerTransparencia('${i.id}')">Excluir</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function handleSalvarTransparencia(e) {
+  e.preventDefault();
+  const res = await criarTransparencia({
+    tipo: document.getElementById('trTipo').value,
+    data_referencia: document.getElementById('trData').value,
+    valor: document.getElementById('trValor').value,
+    categoria: document.getElementById('trCategoria').value,
+    descricao: document.getElementById('trDescricao').value,
+    comprovante_url: document.getElementById('trComprovante').value
+  });
+
+  if (!res.ok) {
+    alert('Erro ao salvar lançamento: ' + res.error);
+    return;
+  }
+  document.getElementById('formTransparencia').reset();
+  document.getElementById('trData').value = new Date().toISOString().split('T')[0];
+  await carregarAdmTransparencia();
+}
+
+async function removerTransparencia(id) {
+  if (!confirm('Deseja realmente excluir este lançamento?')) return;
+  const res = await excluirTransparencia(id);
+  if (!res.ok) {
+    alert('Erro ao excluir: ' + res.error);
+    return;
+  }
+  await carregarAdmTransparencia();
+}
+
+// --- 4. Treinos ---
+async function carregarAdmTreinos() {
+  const treinos = await listarTreinosComPresencas();
+  const tbody = document.getElementById('tbodyAdmTreinos');
+
+  if (!treinos.length) {
+    tbody.innerHTML = '<tr><td colspan="5">Nenhum treino agendado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = treinos.map(t => {
+    const confirmados = (t.presencas || []).filter(p => p.status === 'confirmado' || p.status === 'presente').length;
+    return `
+      <tr>
+        <td>${formatarData(t.data_treino)}</td>
+        <td>${t.horario || '20:00'}</td>
+        <td>${t.local || 'Campo do CERET'}</td>
+        <td><strong>${confirmados}</strong></td>
+        <td>
+          <button type="button" class="btn btn-light btn-sm" onclick="removerTreino('${t.id}')">Excluir</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function handleCriarTreino(e) {
+  e.preventDefault();
+  const res = await criarTreino({
+    data_treino: document.getElementById('trnData').value,
+    horario: document.getElementById('trnHorario').value,
+    local: document.getElementById('trnLocal').value,
+    observacao: document.getElementById('trnObs').value
+  });
+
+  if (!res.ok) {
+    alert('Erro ao agendar treino: ' + res.error);
+    return;
+  }
+  document.getElementById('formTreino').reset();
+  document.getElementById('trnHorario').value = '20:00';
+  document.getElementById('trnLocal').value = 'Campo do CERET';
+  await carregarAdmTreinos();
+}
+
+async function removerTreino(id) {
+  if (!confirm('Deseja realmente excluir este treino?')) return;
+  const res = await excluirTreino(id);
+  if (!res.ok) {
+    alert('Erro ao excluir treino: ' + res.error);
+    return;
+  }
+  await carregarAdmTreinos();
+}
+
+async function sair() {
+  await fazerLogout();
+  window.location.href = 'login.html';
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const perfil = await obterMeuPerfil();
+  if (!perfil || perfil.role !== 'admin') {
+    document.getElementById('accessDenied').classList.remove('hidden');
+    return;
+  }
+
+  document.getElementById('adminName').textContent = `Logado como: ${perfil.nome}`;
+  document.getElementById('adminContent').classList.remove('hidden');
+  document.getElementById('trData').value = new Date().toISOString().split('T')[0];
+
+  await Promise.all([
+    carregarMembros(),
+    carregarPedidos(),
+    carregarAdmTransparencia(),
+    carregarAdmTreinos()
+  ]);
+});

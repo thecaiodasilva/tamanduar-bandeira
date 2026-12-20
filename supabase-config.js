@@ -334,3 +334,78 @@ async function enviarMensagem(titulo, conteudo) {
   }
   return { ok: true };
 }
+// =========================================================================
+// 6. FUNÇÕES DE GESTÃO DO PAINEL ADMIN
+// =========================================================================
+
+// Atualiza status de um pedido
+async function atualizarStatusPedido(orderId, novoStatus) {
+  const { error } = await supabaseClient
+    .from('orders')
+    .update({ status: novoStatus })
+    .eq('id', orderId);
+
+  if (error) {
+    console.error('Erro ao atualizar pedido:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
+}
+
+// Lançar nova entrada ou gasto na transparência
+async function criarTransparencia(dados) {
+  const { error } = await supabaseClient
+    .from('transparencia')
+    .insert({
+      tipo: dados.tipo,
+      descricao: dados.descricao.trim(),
+      categoria: dados.categoria.trim() || null,
+      valor: Number(dados.valor),
+      data_referencia: dados.data_referencia,
+      comprovante_url: dados.comprovante_url.trim() || null
+    });
+
+  if (error) {
+    console.error('Erro ao salvar lançamento:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
+}
+
+async function excluirTransparencia(id) {
+  const { error } = await supabaseClient
+    .from('transparencia')
+    .delete()
+    .eq('id', id);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+// Criar e excluir treinos
+async function criarTreino(dados) {
+  const { error } = await supabaseClient
+    .from('treinos')
+    .insert({
+      data_treino: dados.data_treino,
+      horario: dados.horario.trim() || '20:00',
+      local: dados.local.trim() || 'Campo do CERET',
+      observacao: dados.observacao.trim() || null
+    });
+
+  if (error) {
+    console.error('Erro ao criar treino:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true };
+}
+
+async function excluirTreino(id) {
+  const { error } = await supabaseClient
+    .from('treinos')
+    .delete()
+    .eq('id', id);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
