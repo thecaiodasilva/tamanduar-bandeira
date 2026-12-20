@@ -1,36 +1,37 @@
+async function carregarMembros() {
+  const membros = await listarMembros();
+  const tbody = document.getElementById('tbodyMembros');
 
-    async function carregarMembros() {
-      const membros = await listarMembros();
-      const tbody = document.getElementById('tbodyMembros');
+  if (!membros.length) {
+    tbody.innerHTML = '<tr><td colspan="5">Nenhum usuário encontrado.</td></tr>';
+    return;
+  }
 
-      if (!membros.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Nenhum membro encontrado.</td></tr>';
-        return;
-      }
+  tbody.innerHTML = membros.map(m => {
+    const acoes = [];
 
-      tbody.innerHTML = membros.map(m => {
-        const acoes = [];
-        if (m.role === 'pendente') {
-          acoes.push(`<button type="button" class="btn btn-approve btn-sm" onclick="mudarRole('${m.id}', 'membro')">Aprovar</button>`);
-        }
-        if (m.role === 'membro') {
-          acoes.push(`<button type="button" class="btn btn-ghost btn-sm" onclick="mudarRole('${m.id}', 'admin')">Tornar Admin</button>`);
-        }
-        if (m.role === 'admin') {
-          acoes.push(`<span style="color:var(--bege);font-size:0.8rem;font-weight:600;">Administrador</span>`);
-        }
-
-        return `
-          <tr>
-            <td><strong>${m.nome || '-'}</strong>${m.apelido ? ` (${m.apelido})` : ''}</td>
-            <td>${m.email || '-'}</td>
-            <td>${m.telefone || '-'}</td>
-            <td><span class="role-badge ${m.role}">${m.role}</span></td>
-            <td>${acoes.join(' ')}</td>
-          </tr>
-        `;
-      }).join('');
+    if (m.role === 'apoiador' || m.role === 'pendente') {
+      acoes.push(`<button type="button" class="btn btn-approve btn-sm" onclick="mudarRole('${m.id}', 'atleta')">Tornar Atleta</button>`);
     }
+    if (m.role === 'atleta' || m.role === 'membro') {
+      acoes.push(`<button type="button" class="btn btn-ghost btn-sm" onclick="mudarRole('${m.id}', 'admin')">Tornar Admin</button>`);
+      acoes.push(`<button type="button" class="btn btn-light btn-sm" onclick="mudarRole('${m.id}', 'apoiador')">Voltar p/ Apoiador</button>`);
+    }
+    if (m.role === 'admin') {
+      acoes.push(`<span style="color:var(--bege);font-size:0.8rem;font-weight:600;">Administrador</span>`);
+    }
+
+    return `
+      <tr>
+        <td><strong>${m.nome || '-'}</strong>${m.apelido ? ` (${m.apelido})` : ''}</td>
+        <td>${m.email || '-'}</td>
+        <td>${m.telefone || '-'}</td>
+        <td><span class="role-badge ${m.role}">${m.role}</span></td>
+        <td>${acoes.join(' ')}</td>
+      </tr>
+    `;
+  }).join('');
+}
 
     async function mudarRole(userId, novoRole) {
       const res = await alterarPerfilMembro(userId, novoRole);
