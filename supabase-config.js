@@ -1,0 +1,235 @@
+// =========================================================================
+// CONFIGURAÇÃO DO SUPABASE - TAMANDUÁ-BANDEIRA RUGBY
+// =========================================================================
+// Substitua pelos valores do seu painel do Supabase:
+// 1. SUPABASE_URL: Menu Project Settings -> Data API -> Project URL
+// 2. SUPABASE_PUBLISHABLE_KEY: Menu Project Settings -> API Keys -> Publishable key (sb_publishable_...)
+
+const SUPABASE_URL = 'sb_publishable_xr6nw-dBOKHx4aFh0m0-zA_Vcwi-blcI';
+const SUPABASE_PUBLISHABLE_KEY = 'https://xpuybjzmxdcugplxnrgq.supabase.co/rest/v1/';
+
+// Inicializa o cliente Supabase (requer o script CDN no HTML)
+// <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+// =========================================================================
+// 1. AUTENTICAÇÃO (CADASTRO, LOGIN, LOGOUT E PERFIL)
+// =========================================================================
+
+// Cadastrar novo membro (o Trigger no banco cria o perfil como 'pendente')
+async function cadastrarMembro(nome, email, senha, telefone = '', apelido = '') {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password: senha,
+    options: {
+      data: { nome } // usado pelo trigger handle_new_user()
+    }
+  });
+
+  if (error) {
+    console.error('Erro ao cadastrar:', error.message);
+    return { ok: false, error: error.message };
+  }
+
+  // Atualiza telefone e apelido se o usuário já tiver sessão ativa
+  if (data.user && (telefone || apelido)) {
+    await supabaseClient
+      .from('profiles')
+      .update({ telefone, apelido })
+      .eq('id', data.user.id);
+  }
+
+  return { ok: true, user: data.user };
+}
+
+// Login
+async function fazerLogin(email, senha) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password: senha
+  });
+
+  if (error) {
+    console.error('Erro ao entrar:', error.message);
+    return { ok: false, error: error.message };
+  }
+
+  const perfil = await obterMeuPerfil();
+  return { ok: true, user: data.user, perfil };
+}
+
+// Logout
+async function fazerLogout() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) console.error('Erro ao sair:', error.message);
+  return !error;
+}
+
+// Obtém o usuário logado e seu perfil (incluindo role: 'pendente' | 'membro' | 'admin')
+async function obterMeuPerfil() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return null;
+
+  const { data: perfil, error } = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if (error) {
+    console.error('Erro ao buscar perfil:', error.message);
+    return null;
+  }
+
+  return perfil;
+}
+
+// =========================================================================
+// 2. ADMINISTRAÇÃO E APROVAÇÃO DE MEMBROS (Apenas role = 'admin')
+// =========================================================================
+
+// Lista todos os perfis (pendentes, membros e admins)
+async function listarMembros() {
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .order('criado_em', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao listar membros:', error.message);
+    return [];
+  }
+  return data;
+}
+
+// Aprova um membro pendente (muda role para 'membro' ou 'admin')
+async function alterarPerfilMembro(userId, novoRole) {
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .update({ role: novoRole })
+    .eq('id', userId)
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Erro ao alterar perfil:', error.message);
+    return { ok: false, error: error.message };
+  }
+  return { ok: true, perfil: data };
+}
+
+// =========================================================================
+// 3. LOJA (PRODUTOS E CARRINHO LOCAL)
+// =========================================================================
+
+// Busca produtos ativos (leitura pública)
+async function listarProdutos() {
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .eq('ativo', true)
+    .order('nome', { ascending: true });
+
+  if (error) {
+    console.error('Erro ao carregar produtos:', error.message);
+    return [];
+  }
+  return data;
+}
+
+// Gerenciamento simples do carrinho no localStorage
+const CART_KEY = 'tamandua_carrinho';
+
+function obterCarrinho() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function adicionarAoCarrinho(produto, quantidade = 1) {
+  const carrinho = obterCarrinho();
+  const existente = carrinho.find(item => item.product_id === produto.id);
+
+  if (existente) {
+    existente.quantidade += quantidade;
+  } else {
+    carrinho.push({
+      product_id: produto.id,
+      nome: produto.nome,
+      preco: Number(produto.preco),
+      quantidade
+    });
+  }
+
+  localStorage.setItem(CART_KEY, JSON.stringify(carrinho));
+  return carrinho;
+}
+
+function limparCarrinho() {
+  localStorage.removeItem(CART_KEY);
+}
+
+// =========================================================================
+// 4. PEDIDOS (MEMBROS E ADMIN)
+// =========================================================================
+
+// Cria um pedido com os itens do carrinho (para depois integrar com Mercado Pago)
+async function criarPedido(carrinho) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return { ok: false, error: 'Faça login para finalizar o pedido.' };
+  if (!carrinho.length) return { ok: false, error: 'Carrinho vazio.' };
+
+  const total = carrinho.reduce((acc, item) => acc + item.preco * item.quantidade, 0);
+
+  // 1. Cria o pedido em 'orders'
+  const { data: pedido, error: errPedido } = await supabaseClient
+    .from('orders')
+    .insert({
+      user_id: user.id,
+      status: 'aguardando_pagamento',
+      total: Number(total.toFixed(2))
+    })
+    .select()
+    .single();
+
+  if (errPedido) {
+    console.error('Erro ao criar pedido:', errPedido.message);
+    return { ok: false, error: errPedido.message };
+  }
+
+  // 2. Insere os itens em 'order_items'
+  const itensParaInserir = carrinho.map(item => ({
+    order_id: pedido.id,
+    product_id: item.product_id,
+    quantidade: item.quantidade,
+    preco_unitario: item.preco
+  }));
+
+  const { error: errItens } = await supabaseClient
+    .from('order_items')
+    .insert(itensParaInserir);
+
+  if (errItens) {
+    console.error('Erro ao inserir itens do pedido:', errItens.message);
+    return { ok: false, error: errItens.message };
+  }
+
+  limparCarrinho();
+  return { ok: true, pedido };
+}
+
+// Lista pedidos (membro vê os próprios; admin vê todos)
+async function listarPedidos() {
+  const { data, error } = await supabaseClient
+    .from('orders')
+    .select('*, order_items(*, products(nome))')
+    .order('criado_em', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao listar pedidos:', error.message);
+    return [];
+  }
+  return data;
+}
