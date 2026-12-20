@@ -6,7 +6,7 @@
 // 2. SUPABASE_PUBLISHABLE_KEY: Menu Project Settings -> API Keys -> Publishable key (sb_publishable_...)
 
 const SUPABASE_URL = 'https://xpuybjzmxdcugplxnrgq.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xr6nw-dBOKHx4aFh0m0-zA_Vcwi-blcI';
+const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhwdXlianpteGRjdWdwbHhucmdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDg5MDcsImV4cCI6MjExMzI4NDkwN30.sCrWyXSC_XBpSodkl31U51Li2Ed2CaVb2xyHgaOZJqk';
 
 // Inicializa o cliente Supabase (requer o script CDN no HTML)
 // <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
