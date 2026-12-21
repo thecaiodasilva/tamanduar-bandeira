@@ -219,8 +219,6 @@
     overlay.addEventListener('click', closeCart);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
 
-   
-
     cartBody.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -259,7 +257,7 @@
         return;
       }
 
-var res = await criarPedido(cartArr);
+      var res = await criarPedido(cartArr);
       if (!res.ok) {
         showToast('Erro ao registrar pedido: ' + res.error);
         return;
@@ -269,7 +267,7 @@ var res = await criarPedido(cartArr);
       closeCart();
       showToast('Redirecionando para o Mercado Pago...');
 
-      var orderId = res.order?.id || res.order_id || res.id;
+      var orderId = (res.order && res.order.id) || res.order_id || res.id;
       if (orderId && typeof iniciarPagamentoMercadoPago === 'function') {
         var pag = await iniciarPagamentoMercadoPago(orderId);
         if (pag.ok) {
@@ -278,11 +276,9 @@ var res = await criarPedido(cartArr);
         }
         showToast('Pedido salvo! ' + pag.error);
       }
-    }); 
+    });
 
     async function carregarProdutosPublicos() {
-  
-  async function carregarProdutosPublicos() {
       var grid = document.getElementById('grid-produtos-publicos');
       if (!grid || typeof listarProdutosPorTipo !== 'function') return;
 
@@ -405,5 +401,4 @@ var res = await criarPedido(cartArr);
       });
     });
   }
-  
 })();
