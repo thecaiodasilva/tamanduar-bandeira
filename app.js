@@ -259,7 +259,7 @@
         return;
       }
 
-      var res = await criarPedido(cartArr);
+var res = await criarPedido(cartArr);
       if (!res.ok) {
         showToast('Erro ao registrar pedido: ' + res.error);
         return;
@@ -267,10 +267,17 @@
 
       renderCart();
       closeCart();
-      showToast('Pedido enviado! Acompanhe o status em Minha Conta.');
-    });
+      showToast('Redirecionando para o Mercado Pago...');
 
-    renderCart();
+      var orderId = res.order?.id || res.order_id || res.id;
+      if (orderId && typeof iniciarPagamentoMercadoPago === 'function') {
+        var pag = await iniciarPagamentoMercadoPago(orderId);
+        if (pag.ok) {
+          window.location.href = pag.url;
+          return;
+        }
+        showToast('Pedido salvo! ' + pag.error);
+      }
   
   async function carregarProdutosPublicos() {
       var grid = document.getElementById('grid-produtos-publicos');

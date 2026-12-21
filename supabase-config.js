@@ -519,3 +519,20 @@ async function excluirProdutoAdmin(id) {
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+
+// =========================================================================
+// 9. CHECKOUT MERCADO PAGO
+// =========================================================================
+
+async function iniciarPagamentoMercadoPago(orderId) {
+  const { data, error } = await supabaseClient.functions.invoke('criar-pagamento', {
+    body: { order_id: orderId }
+  });
+
+  if (error || !data?.init_point) {
+    console.error('Erro ao gerar pagamento:', error || data);
+    return { ok: false, error: error?.message || data?.error || 'Falha ao iniciar pagamento.' };
+  }
+
+  return { ok: true, url: data.init_point };
+}
