@@ -208,6 +208,9 @@
     }
 
     function closeCart() {
+      if (drawer.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       drawer.classList.remove('open');
       overlay.classList.remove('show');
       drawer.setAttribute('aria-hidden', 'true');
@@ -265,17 +268,29 @@
 
       renderCart();
       closeCart();
-      showToast('Redirecionando para o Mercado Pago...');
+      console.log('Retorno de criarPedido:', res);
 
       var orderId = (res.order && res.order.id) || res.order_id || res.id;
-      if (orderId && typeof iniciarPagamentoMercadoPago === 'function') {
-        var pag = await iniciarPagamentoMercadoPago(orderId);
-        if (pag.ok) {
-          window.location.href = pag.url;
-          return;
-        }
-        showToast('Pedido salvo! ' + pag.error);
+      if (!orderId) {
+        showToast('Pedido salvo, mas o ID não retornou.');
+        console.error('Faltou orderId no retorno:', res);
+        return;
       }
+
+      if (typeof iniciarPagamentoMercadoPago !== 'function') {
+        showToast('Erro: função iniciarPagamentoMercadoPago não encontrada.');
+        return;
+      }
+
+      showToast('Redirecionando para o Mercado Pago...');
+      var pag = await iniciarPagamentoMercadoPago(orderId);
+      console.log('Retorno Mercado Pago:', pag);
+
+      if (pag && pag.ok && pag.url) {
+        window.location.href = pag.url;
+        return;
+      }
+      showToast('Pedido salvo! ' + ((pag && pag.error) || 'Sem URL de pagamento.'));
     });
 
     async function carregarProdutosPublicos() {
