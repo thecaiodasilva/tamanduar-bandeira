@@ -436,3 +436,34 @@ async function enviarAvisoAdmin(titulo, conteudo, fixado = false) {
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+
+// =========================================================================
+// 8. MEUS PEDIDOS (APOIADOR / ATLETA)
+// =========================================================================
+
+async function listarMeusPedidos() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return [];
+
+  const { data, error } = await supabaseClient
+    .from('orders')
+    .select(`
+      id,
+      status,
+      total,
+      criado_em,
+      order_items (
+        quantidade,
+        preco_unitario,
+        products ( nome )
+      )
+    `)
+    .eq('user_id', user.id)
+    .order('criado_em', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar meus pedidos:', error.message);
+    return [];
+  }
+  return data || [];
+}

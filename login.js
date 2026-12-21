@@ -93,3 +93,52 @@
         exibirAreaLogada(perfil);
       }
     });
+
+    function formatarMoedaLogin(valor) {
+  return `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
+}
+
+function formatarDataLogin(dataStr) {
+  if (!dataStr) return '-';
+  const partes = dataStr.split('T')[0].split('-');
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataStr;
+}
+
+const LABELS_STATUS = {
+  aguardando_pagamento: 'Aguardando pagamento',
+  pago: 'Pago',
+  em_producao: 'Em produção',
+  entregue: 'Entregue',
+  cancelado: 'Cancelado'
+};
+
+async function carregarMeusPedidos() {
+  const container = document.getElementById('listaMeusPedidos');
+  if (!container) return;
+
+  const pedidos = await listarMeusPedidos();
+
+  if (!pedidos.length) {
+    container.innerHTML =
+      '<p style="color:var(--marrom);font-size:0.9rem;">Você ainda não fez nenhum pedido. <a href="loja.html" style="color:var(--vermelho);font-weight:600;text-decoration:underline;">Visitar a loja</a></p>';
+    return;
+  }
+
+  container.innerHTML = pedidos.map(p => {
+    const itens = (p.order_items || [])
+      .map(i => `${i.quantidade}x ${i.products?.nome || 'Produto'}`)
+      .join(', ') || '-';
+    const label = LABELS_STATUS[p.status] || p.status;
+
+    return `
+      <div style="border:1px solid var(--borda);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--fundo-alt);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <strong style="font-size:0.9rem;">${formatarDataLogin(p.criado_em)}</strong>
+          <span class="role-badge ${p.status}">${label}</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--marrom);margin-bottom:6px;">${itens}</p>
+        <strong style="color:var(--vermelho);font-size:0.95rem;">${formatarMoedaLogin(p.total)}</strong>
+      </div>
+    `;
+  }).join('');
+}
