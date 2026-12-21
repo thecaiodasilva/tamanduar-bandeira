@@ -278,6 +278,9 @@ var res = await criarPedido(cartArr);
         }
         showToast('Pedido salvo! ' + pag.error);
       }
+    }); 
+
+    async function carregarProdutosPublicos() {
   
   async function carregarProdutosPublicos() {
       var grid = document.getElementById('grid-produtos-publicos');
@@ -350,7 +353,9 @@ var res = await criarPedido(cartArr);
       });
     }
 
-    carregarProdutosPublicos();}
+    carregarProdutosPublicos();
+    renderCart();
+  }
 
   /* -------- formulário de contato -------- */
   var form = document.getElementById('contact-form');
