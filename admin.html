@@ -55,6 +55,8 @@
           <button type="button" data-tab="pedidos" onclick="trocarAbaAdmin('pedidos')">Pedidos da Loja</button>
           <button type="button" data-tab="transparencia" onclick="trocarAbaAdmin('transparencia')">Transparência</button>
           <button type="button" data-tab="treinos" onclick="trocarAbaAdmin('treinos')">Treinos</button>
+          <button type="button" data-tab="avisos" onclick="trocarAbaAdmin('avisos')">Avisos</button>
+          <button type="button" data-tab="produtos" onclick="trocarAbaAdmin('produtos')">Produtos</button>
         </div>
 
         <!-- 1. MEMBROS -->
@@ -202,6 +204,96 @@
             </table>
           </div>
         </section>
+        <!-- 5. AVISOS / MURAL -->
+<section id="adm-avisos" class="adm-section hidden">
+  <div class="panel admin-panel">
+    <h2 class="panel-title">Publicar Aviso no Mural</h2>
+    <form id="formAviso" class="form" onsubmit="handlePublicarAviso(event)">
+      <div class="field">
+        <label for="avisoTitulo">Título do aviso</label>
+        <input type="text" id="avisoTitulo" required placeholder="Ex.: Jogo sábado às 10h / Novo uniforme">
+      </div>
+      <div class="field">
+        <label for="avisoConteudo">Mensagem</label>
+        <textarea id="avisoConteudo" rows="3" required placeholder="Escreva o comunicado para os atletas..."></textarea>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:14px;">
+        <input type="checkbox" id="avisoFixado">
+        Fixar no topo do mural
+      </label>
+      <button type="submit" class="btn btn-primary btn-sm">Publicar aviso</button>
+    </form>
+  </div>
+
+  <div class="panel admin-panel">
+    <h2 class="panel-title">Avisos Publicados</h2>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Título</th>
+          <th>Fixado</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyAdmAvisos">
+        <tr><td colspan="4">Carregando avisos...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- 6. PRODUTOS DAS LOJAS -->
+<section id="adm-produtos" class="adm-section hidden">
+  <div class="panel admin-panel">
+    <h2 class="panel-title">Cadastrar Produto</h2>
+    <form id="formProduto" class="form admin-form-grid" onsubmit="handleSalvarProduto(event)">
+      <div class="field">
+        <label for="prodNome">Nome do produto</label>
+        <input type="text" id="prodNome" required placeholder="Ex.: Camisa Oficial 2026">
+      </div>
+      <div class="field">
+        <label for="prodPreco">Preço (R$)</label>
+        <input type="number" id="prodPreco" step="0.01" min="0.01" required placeholder="199.00">
+      </div>
+      <div class="field">
+        <label for="prodLoja">Onde aparece?</label>
+        <select id="prodLoja">
+          <option value="false">Loja Pública (Apoiadores)</option>
+          <option value="true">Lojinha Interna (Só Atletas)</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="prodDescricao">Descrição</label>
+        <input type="text" id="prodDescricao" placeholder="Ex.: Tecido dry-fit, escudo bordado">
+      </div>
+      <div class="field full">
+        <label for="prodImagem">Link da imagem (opcional)</label>
+        <input type="url" id="prodImagem" placeholder="https://...">
+      </div>
+      <div class="full">
+        <button type="submit" class="btn btn-primary btn-sm">Cadastrar produto</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel admin-panel">
+    <h2 class="panel-title">Produtos Cadastrados</h2>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Loja</th>
+          <th>Preço</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyAdmProdutos">
+        <tr><td colspan="5">Carregando produtos...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
       </div>
     </div>
   </main>

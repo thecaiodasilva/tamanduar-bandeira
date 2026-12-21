@@ -35,6 +35,11 @@
       <a href="contato.html">Contato</a>
     </nav>
     <div class="nav-actions">
+      <a href="login.html">Minha Conta</a>
+      <button class="cart-btn" id="cart-btn" aria-label="Abrir carrinho">
+  🛒
+  <span class="cart-badge" id="cart-count">0</span>
+</button>
       <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -46,7 +51,7 @@
   <div class="container">
     <p class="eyebrow">Loja oficial</p>
     <h1>Loja</h1>
-    <p>Vista as cores do time. Todo o lucro é revertido para viagens, materiais e categorias de base.</p>
+    <p>Vista as cores do time. Todo o lucro é revertido para viagens, materiais e desenvolvimento do time.</p>
   </div>
 </section>
 
@@ -54,77 +59,9 @@
   <div class="container">
     <div class="grid-products">
 
-      <article class="product reveal">
-        <div class="product-img img-1"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Camisa Oficial 2026</h3>
-          <p class="product-desc">Manto principal da temporada, tecido respirável dry-fit.</p>
-          <div class="product-foot">
-            <strong>R$ 199,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Camisa Oficial 2026" data-id="camisa" data-price="199">Adicionar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="product reveal">
-        <div class="product-img img-2"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Moletom do Time</h3>
-          <p class="product-desc">Moletom com capuz e escudo bordado no peito.</p>
-          <div class="product-foot">
-            <strong>R$ 249,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Moletom do Time" data-id="moletom" data-price="249">Adicionar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="product reveal">
-        <div class="product-img img-3"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Camisa do Orgulho</h3>
-          <p class="product-desc">Edição especial com detalhes em arco-íris. Feita para todas as pessoas.</p>
-          <div class="product-foot">
-            <strong>R$ 219,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Camisa do Orgulho" data-id="orgulho" data-price="219">Adicionar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="product reveal">
-        <div class="product-img img-4"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Boné Oficial</h3>
-          <p class="product-desc">Aba curva com escudo bordado e ajuste regulável.</p>
-          <div class="product-foot">
-            <strong>R$ 79,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Boné Oficial" data-id="bone" data-price="79">Adicionar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="product reveal">
-        <div class="product-img img-5"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Meião Tricolor</h3>
-          <p class="product-desc">Meião oficial em vermelho, preto e branco. Par único.</p>
-          <div class="product-foot">
-            <strong>R$ 49,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Meião Tricolor" data-id="meiao" data-price="49">Adicionar</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="product reveal">
-        <div class="product-img img-6"><span>TRC</span></div>
-        <div class="product-body">
-          <h3>Garrafa Térmica</h3>
-          <p class="product-desc">600 ml, mantém a temperatura por até 12 horas.</p>
-          <div class="product-foot">
-            <strong>R$ 89,00</strong>
-            <button class="btn btn-primary btn-sm" data-add="Garrafa Térmica" data-id="garrafa" data-price="89">Adicionar</button>
-          </div>
-        </div>
-      </article>
+><div class="grid-products" id="grid-produtos-publicos">
+  <p style="color:var(--marrom);">Carregando produtos...</p>
+</div>
 
     </div>
   </div>
@@ -195,6 +132,8 @@
 </footer>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

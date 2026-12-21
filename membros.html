@@ -73,9 +73,9 @@
               </div>
             </div>
             <p class="panel-sub">Uniformes, itens de treino e produtos com valor exclusivo para o elenco.</p>
-            <div id="gridProdutosAtleta" class="products-grid">
-              <p class="muted">Carregando produtos...</p>
-            </div>
+            <div id="gridProdutosAtleta" class="grid-products">
+  <p class="muted">Carregando produtos...</p>
+</div>
           </div>
         </section>
 
@@ -127,27 +127,17 @@
           </div>
         </section>
 
-        <!-- 4. MURAL DE MENSAGENS -->
-        <section id="sec-mural" class="tab-section hidden">
-          <div class="panel">
-            <h2 class="panel-title">Enviar recado no mural</h2>
-            <form id="formMensagem" class="form" onsubmit="handleEnviarMensagem(event)">
-              <div class="field">
-                <label for="msgTitulo">Assunto (opcional)</label>
-                <input type="text" id="msgTitulo" placeholder="Ex.: Carona para o CERET, Dúvida sobre uniforme...">
-              </div>
-              <div class="field">
-                <label for="msgConteudo">Mensagem</label>
-                <textarea id="msgConteudo" rows="3" required placeholder="Escreva sua mensagem para o time..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm">Publicar no mural</button>
-            </form>
-          </div>
+        <!-- 4. MURAL DE AVISOS (Somente leitura para atletas) -->
+<section id="sec-mural" class="tab-section hidden">
+  <div class="panel">
+    <h2 class="panel-title">Mural de Avisos da Diretoria</h2>
+    <p class="panel-sub">Recados oficiais, datas de jogos, uniformes e comunicados do clube.</p>
+  </div>
 
-          <div id="listaMensagens" class="mural-list">
-            <p class="muted">Carregando mensagens...</p>
-          </div>
-        </section>
+  <div id="listaMensagens" class="mural-list">
+    <p class="muted">Carregando avisos...</p>
+  </div>
+</section>
       </div>
     </div>
   </main>

@@ -29,7 +29,7 @@ function atualizarContadorCarrinho() {
 }
 
 async function carregarLojaAtleta() {
-  const produtos = await listarProdutosPorTipo(true);
+  const produtos = await listarProdutosPorTipo(true); // true = só atletas
   const grid = document.getElementById('gridProdutosAtleta');
   atualizarContadorCarrinho();
 
@@ -38,22 +38,29 @@ async function carregarLojaAtleta() {
     return;
   }
 
-  grid.innerHTML = produtos.map(p => `
-    <div class="product-card">
-      <div>
+  grid.innerHTML = produtos.map((p, idx) => `
+    <article class="product">
+      <div class="product-img img-${(idx % 6) + 1}">
+        ${p.imagem_url
+          ? `<img src="${p.imagem_url}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:2;">`
+          : `<span>TB</span>`
+        }
+      </div>
+      <div class="product-body">
         <h3>${p.nome}</h3>
         <p class="product-desc">${p.descricao || 'Item exclusivo para atletas do clube.'}</p>
+        <div class="product-foot">
+          <strong>${formatarMoeda(p.preco)}</strong>
+          <button type="button" class="btn btn-primary btn-sm"
+            onclick='addProdutoAtleta(${JSON.stringify({ id: p.id, nome: p.nome, preco: p.preco })})'>
+            Adicionar
+          </button>
+        </div>
       </div>
-      <div class="product-footer">
-        <strong>${formatarMoeda(p.preco)}</strong>
-        <button type="button" class="btn btn-primary btn-sm"
-          onclick='addProdutoAtleta(${JSON.stringify({ id: p.id, nome: p.nome, preco: p.preco })})'>
-          Adicionar
-        </button>
-      </div>
-    </div>
+    </article>
   `).join('');
 }
+
 
 function addProdutoAtleta(produto) {
   adicionarAoCarrinho(produto, 1);
@@ -191,19 +198,7 @@ async function carregarMural() {
   `).join('');
 }
 
-async function handleEnviarMensagem(e) {
-  e.preventDefault();
-  const titulo = document.getElementById('msgTitulo').value;
-  const conteudo = document.getElementById('msgConteudo').value;
 
-  const res = await enviarMensagem(titulo, conteudo);
-  if (!res.ok) {
-    alert('Erro ao publicar mensagem: ' + res.error);
-    return;
-  }
-  document.getElementById('formMensagem').reset();
-  await carregarMural();
-}
 
 async function sair() {
   await fazerLogout();

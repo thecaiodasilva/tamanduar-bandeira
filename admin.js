@@ -240,6 +240,118 @@ window.addEventListener('DOMContentLoaded', async () => {
     carregarMembros(),
     carregarPedidos(),
     carregarAdmTransparencia(),
-    carregarAdmTreinos()
+    carregarAdmTreinos(),
+    carregarAdmAvisos(),
+    carregarAdmProdutos()
   ]);
 });
+// --- 5. Avisos / Mural ---
+async function carregarAdmAvisos() {
+  const avisos = await listarMensagens();
+  const tbody = document.getElementById('tbodyAdmAvisos');
+
+  if (!avisos.length) {
+    tbody.innerHTML = '<tr><td colspan="4">Nenhum aviso publicado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = avisos.map(a => `
+    <tr>
+      <td>${formatarData(a.criado_em)}</td>
+      <td><strong>${a.titulo || '(Sem título)'}</strong><br><small style="color:var(--marrom);">${a.conteudo}</small></td>
+      <td>${a.fixado ? 'Sim' : 'Não'}</td>
+      <td>
+        <button type="button" class="btn btn-light btn-sm" onclick="removerAviso('${a.id}')">Excluir</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function handlePublicarAviso(e) {
+  e.preventDefault();
+  const res = await enviarAvisoAdmin(
+    document.getElementById('avisoTitulo').value,
+    document.getElementById('avisoConteudo').value,
+    document.getElementById('avisoFixado').checked
+  );
+
+  if (!res.ok) {
+    alert('Erro ao publicar aviso: ' + res.error);
+    return;
+  }
+  document.getElementById('formAviso').reset();
+  await carregarAdmAvisos();
+}
+
+async function removerAviso(id) {
+  if (!confirm('Deseja realmente excluir este aviso?')) return;
+  const res = await excluirMensagem(id);
+  if (!res.ok) {
+    alert('Erro ao excluir aviso: ' + res.error);
+    return;
+  }
+  await carregarAdmAvisos();
+}
+
+// --- 6. Produtos das Lojas ---
+async function carregarAdmProdutos() {
+  const produtos = await listarTodosProdutosAdmin();
+  const tbody = document.getElementById('tbodyAdmProdutos');
+
+  if (!produtos.length) {
+    tbody.innerHTML = '<tr><td colspan="5">Nenhum produto cadastrado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = produtos.map(p => `
+    <tr>
+      <td><strong>${p.nome}</strong></td>
+      <td>${p.apenas_membros ? 'Atletas' : 'Pública'}</td>
+      <td><strong>${formatarMoeda(p.preco)}</strong></td>
+      <td><span class="role-badge ${p.ativo ? 'atleta' : 'apoiador'}">${p.ativo ? 'Ativo' : 'Pausado'}</span></td>
+      <td>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleProduto('${p.id}', ${!p.ativo})">
+          ${p.ativo ? 'Pausar' : 'Ativar'}
+        </button>
+        <button type="button" class="btn btn-light btn-sm" onclick="removerProduto('${p.id}')">Excluir</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function handleSalvarProduto(e) {
+  e.preventDefault();
+  const res = await criarProdutoAdmin({
+    nome: document.getElementById('prodNome').value,
+    preco: document.getElementById('prodPreco').value,
+    apenas_membros: document.getElementById('prodLoja').value === 'true',
+    descricao: document.getElementById('prodDescricao').value,
+    imagem_url: document.getElementById('prodImagem').value
+  });
+
+  if (!res.ok) {
+    alert('Erro ao cadastrar produto: ' + res.error);
+    return;
+  }
+  document.getElementById('formProduto').reset();
+  await carregarAdmProdutos();
+}
+
+async function toggleProduto(id, novoAtivo) {
+  const res = await alternarAtivoProduto(id, novoAtivo);
+  if (!res.ok) {
+    alert('Erro ao atualizar produto: ' + res.error);
+    return;
+  }
+  await carregarAdmProdutos();
+}
+
+async function removerProduto(id) {
+  if (!confirm('Deseja realmente excluir este produto?')) return;
+  const res = await excluirProdutoAdmin(id);
+  if (!res.ok) {
+    alert('Erro ao excluir produto: ' + res.error);
+    return;
+  }
+  await carregarAdmProdutos();
+}

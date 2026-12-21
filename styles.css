@@ -259,9 +259,7 @@ section{padding:88px 0;position:relative}
   z-index:3;display:flex;gap:8px;
 }
 .dot{
-  width:10px;height:10px;border-radius:50%;
-  background:rgba(255,255,255,.5);
-  border:0;padding:0;
+  
   transition:background .2s,transform .2s;
 }
 .dot:hover{background:rgba(255,255,255,.85)}

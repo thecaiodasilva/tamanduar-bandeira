@@ -146,39 +146,58 @@
   /* -------- carrinho (só na página da loja) -------- */
   var drawer = document.getElementById('cart-drawer');
   if (drawer) {
-    var cart = new Map();
+    var CART_STORAGE_KEY = 'tamandua_carrinho';
     var badge = document.getElementById('cart-count');
     var overlay = document.getElementById('overlay');
     var cartBody = document.getElementById('cart-body');
     var cartTotalEl = document.getElementById('cart-total');
+    var cartBtn = document.getElementById('cart-btn');
 
     var money = function (v) {
-      return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '');
+      return 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
     };
 
+    function getCartArray() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCartArray(arr) {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(arr));
+    }
+
     function renderCart() {
+      var cartArr = getCartArray();
       var count = 0, total = 0;
       cartBody.innerHTML = '';
-      if (cart.size === 0) {
+
+      if (cartArr.length === 0) {
         cartBody.innerHTML = '<p class="cart-empty">Seu carrinho está vazio.<br>Escolha um produto da loja oficial.</p>';
       }
-      cart.forEach(function (item, id) {
-        count += item.qty;
-        total += item.qty * item.price;
+
+      cartArr.forEach(function (item) {
+        count += item.quantidade;
+        total += item.quantidade * Number(item.preco);
         var row = document.createElement('div');
         row.className = 'cart-item';
         row.innerHTML =
-          '<div class="ci-info"><strong>' + item.name + '</strong>' +
-          '<span>' + item.qty + ' × ' + money(item.price) + '</span></div>' +
+          '<div class="ci-info"><strong>' + item.nome + '</strong>' +
+          '<span>' + item.quantidade + ' × ' + money(item.preco) + '</span></div>' +
           '<div class="ci-actions">' +
-          '<button class="qty" data-action="dec" data-id="' + id + '" aria-label="Remover um">−</button>' +
-          '<button class="qty" data-action="inc" data-id="' + id + '" aria-label="Adicionar um">+</button>' +
+          '<button class="qty" data-action="dec" data-id="' + item.product_id + '" aria-label="Remover um">−</button>' +
+          '<button class="qty" data-action="inc" data-id="' + item.product_id + '" aria-label="Adicionar um">+</button>' +
           '</div>';
         cartBody.appendChild(row);
       });
+
       cartTotalEl.textContent = money(total);
-      badge.textContent = count;
-      badge.style.display = count ? 'grid' : 'none';
+      if (badge) {
+        badge.textContent = count;
+        badge.style.display = count ? 'grid' : 'none';
+      }
     }
 
     function openCart() {
@@ -187,6 +206,7 @@
       drawer.setAttribute('aria-hidden', 'false');
       document.body.classList.add('no-scroll');
     }
+
     function closeCart() {
       drawer.classList.remove('open');
       overlay.classList.remove('show');
@@ -194,56 +214,136 @@
       document.body.classList.remove('no-scroll');
     }
 
-    document.getElementById('cart-btn').addEventListener('click', openCart);
+    if (cartBtn) cartBtn.addEventListener('click', openCart);
     document.getElementById('cart-close').addEventListener('click', closeCart);
     overlay.addEventListener('click', closeCart);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
 
-    document.querySelectorAll('[data-add]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var id = btn.dataset.id;
-        var name = btn.dataset.add;
-        var price = Number(btn.dataset.price);
-        var item = cart.get(id) || { name: name, price: price, qty: 0 };
-        item.qty += 1;
-        cart.set(id, item);
-        renderCart();
-
-        badge.classList.add('pop');
-        setTimeout(function () { badge.classList.remove('pop'); }, 250);
-
-        btn.classList.add('added');
-        btn.textContent = 'Adicionado ✓';
-        setTimeout(function () {
-          btn.classList.remove('added');
-          btn.textContent = 'Adicionar';
-        }, 900);
-
-        showToast(name + ' adicionado ao carrinho');
-      });
-    });
+   
 
     cartBody.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-action]');
       if (!btn) return;
       var id = btn.dataset.id;
-      var item = cart.get(id);
-      if (!item) return;
-      if (btn.dataset.action === 'inc') item.qty += 1;
-      else { item.qty -= 1; if (item.qty <= 0) cart.delete(id); }
+      var cartArr = getCartArray();
+      var idx = cartArr.findIndex(function (i) { return String(i.product_id) === String(id); });
+      if (idx === -1) return;
+
+      if (btn.dataset.action === 'inc') {
+        cartArr[idx].quantidade += 1;
+      } else {
+        cartArr[idx].quantidade -= 1;
+        if (cartArr[idx].quantidade <= 0) cartArr.splice(idx, 1);
+      }
+      saveCartArray(cartArr);
       renderCart();
     });
 
-    document.getElementById('checkout').addEventListener('click', function () {
-      if (cart.size === 0) { showToast('Seu carrinho está vazio.'); return; }
-      cart.clear();
+    document.getElementById('checkout').addEventListener('click', async function () {
+      var cartArr = getCartArray();
+      if (cartArr.length === 0) {
+        showToast('Seu carrinho está vazio.');
+        return;
+      }
+
+      if (typeof obterMeuPerfil !== 'function' || typeof criarPedido !== 'function') {
+        showToast('Erro: supabase-config.js não carregado.');
+        return;
+      }
+
+      var perfil = await obterMeuPerfil();
+      if (!perfil) {
+        if (confirm('Faça login ou cadastre-se para finalizar o pedido e acompanhar a entrega. Ir para o login?')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+
+      var res = await criarPedido(cartArr);
+      if (!res.ok) {
+        showToast('Erro ao registrar pedido: ' + res.error);
+        return;
+      }
+
       renderCart();
       closeCart();
-      showToast('Pedido enviado! Entraremos em contato para combinar pagamento e entrega.');
+      showToast('Pedido enviado! Acompanhe o status em Minha Conta.');
     });
 
     renderCart();
-  }
+  
+  async function carregarProdutosPublicos() {
+      var grid = document.getElementById('grid-produtos-publicos');
+      if (!grid || typeof listarProdutosPorTipo !== 'function') return;
+
+      var produtos = await listarProdutosPorTipo(false); // false = loja pública
+      if (!produtos.length) {
+        grid.innerHTML = '<p style="color:var(--marrom);">Nenhum produto disponível no momento.</p>';
+        return;
+      }
+
+      grid.innerHTML = produtos.map(function (p, idx) {
+        var imgHtml = p.imagem_url
+          ? '<img src="' + p.imagem_url + '" alt="' + p.nome + '" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:2;">'
+          : '<span>TB</span>';
+
+        return (
+          '<article class="product">' +
+            '<div class="product-img img-' + ((idx % 6) + 1) + '">' + imgHtml + '</div>' +
+            '<div class="product-body">' +
+              '<h3>' + p.nome + '</h3>' +
+              '<p class="product-desc">' + (p.descricao || 'Produto oficial do Tamanduás-Bandeira Rugby Clube.') + '</p>' +
+              '<div class="product-foot">' +
+                '<strong>' + money(p.preco) + '</strong>' +
+                '<button class="btn btn-primary btn-sm" ' +
+                  'data-add="' + p.nome.replace(/"/g, '&quot;') + '" ' +
+                  'data-id="' + p.id + '" ' +
+                  'data-price="' + p.preco + '">Adicionar</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      grid.querySelectorAll('[data-add]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.dataset.id;
+          var name = btn.dataset.add;
+          var price = Number(btn.dataset.price);
+          var cartArr = getCartArray();
+          var existente = cartArr.find(function (i) { return String(i.product_id) === String(id); });
+
+          if (existente) {
+            existente.quantidade += 1;
+          } else {
+            cartArr.push({
+              product_id: id,
+              nome: name,
+              preco: price,
+              quantidade: 1
+            });
+          }
+          saveCartArray(cartArr);
+          renderCart();
+
+          if (badge) {
+            badge.classList.add('pop');
+            setTimeout(function () { badge.classList.remove('pop'); }, 250);
+          }
+
+          btn.classList.add('added');
+          btn.textContent = 'Adicionado ✓';
+          setTimeout(function () {
+            btn.classList.remove('added');
+            btn.textContent = 'Adicionar';
+          }, 900);
+
+          showToast(name + ' adicionado ao carrinho');
+        });
+      });
+    }
+
+    carregarProdutosPublicos();}
 
   /* -------- formulário de contato -------- */
   var form = document.getElementById('contact-form');

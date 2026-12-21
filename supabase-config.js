@@ -409,3 +409,30 @@ async function excluirTreino(id) {
   if (error) return { ok: false, error: error.message };
   return { ok: true };
 }
+async function excluirMensagem(id) {
+  const { error } = await supabaseClient
+    .from('mensagens')
+    .delete()
+    .eq('id', id);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+async function enviarAvisoAdmin(titulo, conteudo, fixado = false) {
+  const perfil = await obterMeuPerfil();
+  if (!perfil) return { ok: false, error: 'Faça login primeiro.' };
+
+  const { error } = await supabaseClient
+    .from('mensagens')
+    .insert({
+      user_id: perfil.id,
+      autor_nome: perfil.apelido || perfil.nome || 'Diretoria',
+      titulo: titulo.trim() || null,
+      conteudo: conteudo.trim(),
+      fixado: Boolean(fixado)
+    });
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
