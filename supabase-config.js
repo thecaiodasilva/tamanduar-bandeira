@@ -467,3 +467,55 @@ async function listarMeusPedidos() {
   }
   return data || [];
 }
+// =========================================================================
+// 7. GESTÃO DE PRODUTOS (ADMIN)
+// =========================================================================
+
+async function listarTodosProdutosAdmin() {
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .order('nome', { ascending: true });
+
+  if (error) {
+    console.error('Erro ao listar produtos:', error.message);
+    return [];
+  }
+  return data || [];
+}
+
+async function criarProdutoAdmin(dados) {
+  const { error } = await supabaseClient
+    .from('products')
+    .insert({
+      nome: dados.nome.trim(),
+      descricao: dados.descricao.trim() || null,
+      preco: Number(dados.preco),
+      apenas_membros: Boolean(dados.apenas_membros),
+      imagem_url: dados.imagem_url.trim() || null,
+      ativo: true
+    });
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+async function alternarAtivoProduto(id, ativo) {
+  const { error } = await supabaseClient
+    .from('products')
+    .update({ ativo })
+    .eq('id', id);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+async function excluirProdutoAdmin(id) {
+  const { error } = await supabaseClient
+    .from('products')
+    .delete()
+    .eq('id', id);
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
