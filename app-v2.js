@@ -270,7 +270,7 @@
       closeCart();
       console.log('Retorno de criarPedido:', res);
 
-      var orderId = (res.order && res.order.id) || res.order_id || res.id;
+      var orderId = (res.pedido && res.pedido.id) || (res.order && res.order.id) || res.order_id || res.id;
       if (!orderId) {
         showToast('Pedido salvo, mas o ID não retornou.');
         console.error('Faltou orderId no retorno:', res);
