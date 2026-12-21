@@ -73,13 +73,28 @@ async function finalizarPedidoAtleta() {
     alert('Seu carrinho está vazio.');
     return;
   }
+
   const res = await criarPedido(carrinho);
   if (!res.ok) {
     alert('Erro ao finalizar pedido: ' + res.error);
     return;
   }
+
   atualizarContadorCarrinho();
-  alert('Pedido registrado! Ele já aparece no painel da diretoria como aguardando pagamento.');
+
+  const orderId = res.pedido?.id;
+  if (!orderId) {
+    alert('Pedido registrado! Porém não foi possível abrir o Mercado Pago.');
+    return;
+  }
+
+  const pag = await iniciarPagamentoMercadoPago(orderId);
+  if (!pag.ok) {
+    alert('Pedido registrado como aguardando pagamento, mas houve erro ao abrir o Mercado Pago: ' + pag.error);
+    return;
+  }
+
+  window.location.href = pag.url;
 }
 
 // --- 2. Transparência ---

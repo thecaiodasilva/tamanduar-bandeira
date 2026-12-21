@@ -231,7 +231,7 @@ async function criarPedido(carrinho) {
 async function listarPedidos() {
   const { data, error } = await supabaseClient
     .from('orders')
-    .select('*, order_items(*, products(nome))')
+    .select('*, profiles(nome, apelido, email), order_items(*, products(nome))')
     .order('criado_em', { ascending: false });
 
   if (error) {

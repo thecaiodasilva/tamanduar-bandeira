@@ -67,7 +67,7 @@ async function carregarPedidos() {
   const tbody = document.getElementById('tbodyPedidos');
 
   if (!pedidos.length) {
-    tbody.innerHTML = '<tr><td colspan="5">Nenhum pedido registrado.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6">Nenhum pedido registrado.</td></tr>';
     return;
   }
 
@@ -84,9 +84,15 @@ async function carregarPedidos() {
       .map(i => `${i.quantidade}x ${i.products?.nome || 'Produto'}`)
       .join(', ') || '-';
 
+    const clienteNome = p.profiles?.nome || p.profiles?.apelido || 'Não identificado';
+    const clienteEmail = p.profiles?.email
+      ? `<br><small style="color:var(--cinza);">${p.profiles.email}</small>`
+      : '';
+
     return `
       <tr>
         <td>${formatarData(p.criado_em)}</td>
+        <td><strong>${clienteNome}</strong>${clienteEmail}</td>
         <td><span class="role-badge ${p.status}">${p.status.replace('_', ' ')}</span></td>
         <td><strong>${formatarMoeda(p.total)}</strong></td>
         <td>${itens}</td>
