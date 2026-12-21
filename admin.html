@@ -9,304 +9,297 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styleadmin.css">
+  <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="pride-stripe"></div>
-    <div class="container nav">
-      <a href="index.html" class="brand">
-        <div class="brand-mark">
-          <img src="todo/logo.png" alt="Tamanduás-Bandeira Rugby Clube" onerror="this.style.display='none'">
-        </div>
-        <div class="brand-text">
-          <strong>Tamanduás-Bandeira</strong>
-          <small>Rugby Clube</small>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <a href="membros.html" class="btn btn-light btn-sm">Área de Membros</a>
-        <a href="index.html" class="btn btn-light btn-sm">Voltar ao site</a>
-        <button type="button" class="btn btn-light btn-sm" onclick="sair()">Sair</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="admin-main">
-    <div class="container">
-      <div id="accessDenied" class="panel access-denied hidden">
-        <h2>Acesso restrito</h2>
-        <p>Esta página é exclusiva para administradores do Tamanduás-Bandeira Rugby Clube.</p>
-        <a href="login.html" class="btn btn-primary">Ir para o Login</a>
-      </div>
-
-      <div id="adminContent" class="hidden">
-        <div class="admin-head">
-          <div>
-            <span class="eyebrow">Gestão do Clube</span>
-            <h1>Painel Administrativo</h1>
-            <p id="adminName"></p>
-          </div>
-          <a href="login.html" class="btn btn-ghost btn-sm">Minha conta</a>
-        </div>
-
-        <!-- Abas do Admin -->
-        <div class="tabs admin-tabs">
-          <button type="button" class="active" data-tab="membros" onclick="trocarAbaAdmin('membros')">Membros</button>
-          <button type="button" data-tab="pedidos" onclick="trocarAbaAdmin('pedidos')">Pedidos da Loja</button>
-          <button type="button" data-tab="transparencia" onclick="trocarAbaAdmin('transparencia')">Transparência</button>
-          <button type="button" data-tab="treinos" onclick="trocarAbaAdmin('treinos')">Treinos</button>
-          <button type="button" data-tab="avisos" onclick="trocarAbaAdmin('avisos')">Avisos</button>
-          <button type="button" data-tab="produtos" onclick="trocarAbaAdmin('produtos')">Produtos</button>
-        </div>
-
-        <!-- 1. MEMBROS -->
-        <section id="adm-membros" class="adm-section">
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Usuários e Permissões</h2>
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Nome</th>
-                  <th>E-mail</th>
-                  <th>Telefone</th>
-                  <th>Perfil</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyMembros">
-                <tr><td colspan="5">Carregando usuários...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 2. PEDIDOS -->
-        <section id="adm-pedidos" class="adm-section hidden">
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Pedidos da Loja</h2>
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Status</th>
-                  <th>Total</th>
-                  <th>Itens</th>
-                  <th>Atualizar</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyPedidos">
-                <tr><td colspan="5">Carregando pedidos...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 3. TRANSPARÊNCIA -->
-        <section id="adm-transparencia" class="adm-section hidden">
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Novo Lançamento (Entrada ou Gasto)</h2>
-            <form id="formTransparencia" class="form admin-form-grid" onsubmit="handleSalvarTransparencia(event)">
-              <div class="field">
-                <label for="trTipo">Tipo</label>
-                <select id="trTipo" required>
-                  <option value="gasto">Gasto</option>
-                  <option value="entrada">Entrada</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="trData">Data</label>
-                <input type="date" id="trData" required>
-              </div>
-              <div class="field">
-                <label for="trValor">Valor (R$)</label>
-                <input type="number" id="trValor" step="0.01" min="0.01" required placeholder="0.00">
-              </div>
-              <div class="field">
-                <label for="trCategoria">Categoria</label>
-                <input type="text" id="trCategoria" placeholder="Ex.: Material, Campo, Mensalidade">
-              </div>
-              <div class="field full">
-                <label for="trDescricao">Descrição</label>
-                <input type="text" id="trDescricao" required placeholder="Ex.: Compra de 2 bolas de treino">
-              </div>
-              <div class="field full">
-                <label for="trComprovante">Link do comprovante (opcional)</label>
-                <input type="url" id="trComprovante" placeholder="https://...">
-              </div>
-              <div class="full">
-                <button type="submit" class="btn btn-primary btn-sm">Salvar lançamento</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Lançamentos Registrados</h2>
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Tipo</th>
-                  <th>Descrição</th>
-                  <th>Categoria</th>
-                  <th>Valor</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyAdmTransparencia">
-                <tr><td colspan="6">Carregando lançamentos...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 4. TREINOS -->
-        <section id="adm-treinos" class="adm-section hidden">
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Agendar Novo Treino</h2>
-            <form id="formTreino" class="form admin-form-grid" onsubmit="handleCriarTreino(event)">
-              <div class="field">
-                <label for="trnData">Data do treino</label>
-                <input type="date" id="trnData" required>
-              </div>
-              <div class="field">
-                <label for="trnHorario">Horário</label>
-                <input type="text" id="trnHorario" value="20:00" placeholder="20:00">
-              </div>
-              <div class="field full">
-                <label for="trnLocal">Local</label>
-                <input type="text" id="trnLocal" value="Campo do CERET" required>
-              </div>
-              <div class="field full">
-                <label for="trnObs">Observação (opcional)</label>
-                <input type="text" id="trnObs" placeholder="Ex.: Treino com chuteira de trava / trazer colete">
-              </div>
-              <div class="full">
-                <button type="submit" class="btn btn-primary btn-sm">Agendar treino</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="panel admin-panel">
-            <h2 class="panel-title">Treinos Agendados</h2>
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Data</th>
-                  <th>Horário</th>
-                  <th>Local</th>
-                  <th>Confirmados</th>
-                  <th>Ação</th>
-                </tr>
-              </thead>
-              <tbody id="tbodyAdmTreinos">
-                <tr><td colspan="5">Carregando treinos...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <!-- 5. AVISOS / MURAL -->
-<section id="adm-avisos" class="adm-section hidden">
-  <div class="panel admin-panel">
-    <h2 class="panel-title">Publicar Aviso no Mural</h2>
-    <form id="formAviso" class="form" onsubmit="handlePublicarAviso(event)">
-      <div class="field">
-        <label for="avisoTitulo">Título do aviso</label>
-        <input type="text" id="avisoTitulo" required placeholder="Ex.: Jogo sábado às 10h / Novo uniforme">
-      </div>
-      <div class="field">
-        <label for="avisoConteudo">Mensagem</label>
-        <textarea id="avisoConteudo" rows="3" required placeholder="Escreva o comunicado para os atletas..."></textarea>
-      </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:14px;">
-        <input type="checkbox" id="avisoFixado">
-        Fixar no topo do mural
-      </label>
-      <button type="submit" class="btn btn-primary btn-sm">Publicar aviso</button>
-    </form>
+  <!-- Tela de bloqueio -->
+  <div id="accessDenied" class="panel access-denied hidden" style="max-width:520px;margin:80px auto;padding:32px;text-align:center;">
+    <h2>Acesso restrito</h2>
+    <p>Esta página é exclusiva para administradores do Tamanduás-Bandeira Rugby Clube.</p>
+    <a href="login.html" class="btn btn-primary" style="margin-top:16px;display:inline-block;">Ir para o Login</a>
   </div>
 
-  <div class="panel admin-panel">
-    <h2 class="panel-title">Avisos Publicados</h2>
-    <table class="admin-table">
-      <thead>
-        <tr>
-          <th>Data</th>
-          <th>Título</th>
-          <th>Fixado</th>
-          <th>Ação</th>
-        </tr>
-      </thead>
-      <tbody id="tbodyAdmAvisos">
-        <tr><td colspan="4">Carregando avisos...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-<!-- 6. PRODUTOS DAS LOJAS -->
-<section id="adm-produtos" class="adm-section hidden">
-  <div class="panel admin-panel">
-    <h2 class="panel-title">Cadastrar Produto</h2>
-    <form id="formProduto" class="form admin-form-grid" onsubmit="handleSalvarProduto(event)">
-      <div class="field">
-        <label for="prodNome">Nome do produto</label>
-        <input type="text" id="prodNome" required placeholder="Ex.: Camisa Oficial 2026">
+  <!-- Layout Dashboard -->
+  <div id="adminContent" class="dash-layout hidden">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar">
+          <img src="todo/logo.png" alt="TB" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="dash-name" id="adminName">Administrador</div>
+          <span class="dash-role">ADMIN</span>
+        </div>
       </div>
-      <div class="field">
-        <label for="prodPreco">Preço (R$)</label>
-        <input type="number" id="prodPreco" step="0.01" min="0.01" required placeholder="199.00">
-      </div>
-      <div class="field">
-        <label for="prodLoja">Onde aparece?</label>
-        <select id="prodLoja">
-          <option value="false">Loja Pública (Apoiadores)</option>
-          <option value="true">Lojinha Interna (Só Atletas)</option>
-        </select>
-      </div>
-      <div class="field full">
-        <label for="prodDescricao">Descrição</label>
-        <input type="text" id="prodDescricao" placeholder="Ex.: Tecido dry-fit, escudo bordado">
-      </div>
-      <div class="field full">
-        <label for="prodImagem">Link da imagem (opcional)</label>
-        <input type="url" id="prodImagem" placeholder="https://...">
-      </div>
-      <div class="full">
-        <button type="submit" class="btn btn-primary btn-sm">Cadastrar produto</button>
-      </div>
-    </form>
-  </div>
 
-  <div class="panel admin-panel">
-    <h2 class="panel-title">Produtos Cadastrados</h2>
-    <table class="admin-table">
-      <thead>
-        <tr>
-          <th>Produto</th>
-          <th>Loja</th>
-          <th>Preço</th>
-          <th>Status</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody id="tbodyAdmProdutos">
-        <tr><td colspan="5">Carregando produtos...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-      </div>
-    </div>
-  </main>
+      <nav class="dash-nav admin-tabs">
+        <button type="button" class="active" data-tab="membros" onclick="trocarAbaAdmin('membros')">Membros</button>
+        <button type="button" data-tab="pedidos" onclick="trocarAbaAdmin('pedidos')">Pedidos da Loja</button>
+        <button type="button" data-tab="transparencia" onclick="trocarAbaAdmin('transparencia')">Transparência</button>
+        <button type="button" data-tab="treinos" onclick="trocarAbaAdmin('treinos')">Treinos</button>
+        <button type="button" data-tab="avisos" onclick="trocarAbaAdmin('avisos')">Avisos</button>
+        <button type="button" data-tab="produtos" onclick="trocarAbaAdmin('produtos')">Produtos</button>
+        <a href="membros.html">Área de Membros</a>
+        <a href="index.html">Voltar ao site</a>
+      </nav>
 
-  <footer class="footer">
-    <div class="pride-stripe"></div>
-    <div class="container">
-      <div class="footer-bottom" style="border-top:0;padding-top:0;">
-        <span>© Tamanduás-Bandeira Rugby Clube</span>
-        <span>Painel Administrativo</span>
+      <div class="dash-footer-actions">
+        <button type="button" onclick="sair()" style="background:rgba(232,42,30,.2);color:#fff;border:1px solid var(--vermelho);border-radius:10px;padding:10px;cursor:pointer;font-weight:600;width:100%;">
+          Sair da conta
+        </button>
       </div>
-    </div>
-  </footer>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <span class="eyebrow" style="color:var(--vermelho);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;">Gestão do Clube</span>
+          <h1>Painel Administrativo</h1>
+        </div>
+      </div>
+      <div class="dash-pride-bar"></div>
+
+      <!-- 1. MEMBROS -->
+      <section id="adm-membros" class="adm-section">
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Usuários e Permissões</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Perfil</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyMembros">
+              <tr><td colspan="5">Carregando usuários...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. PEDIDOS -->
+      <section id="adm-pedidos" class="adm-section hidden">
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Pedidos da Loja</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Itens</th>
+                <th>Atualizar</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPedidos">
+              <tr><td colspan="5">Carregando pedidos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. TRANSPARÊNCIA -->
+      <section id="adm-transparencia" class="adm-section hidden">
+        <div class="dash-card full" style="margin-bottom:18px;">
+          <h2 class="panel-title">Novo Lançamento (Entrada ou Gasto)</h2>
+          <form id="formTransparencia" class="form admin-form-grid" onsubmit="handleSalvarTransparencia(event)">
+            <div class="field">
+              <label for="trTipo">Tipo</label>
+              <select id="trTipo" required>
+                <option value="gasto">Gasto</option>
+                <option value="entrada">Entrada</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="trData">Data</label>
+              <input type="date" id="trData" required>
+            </div>
+            <div class="field">
+              <label for="trValor">Valor (R$)</label>
+              <input type="number" id="trValor" step="0.01" min="0.01" required placeholder="0.00">
+            </div>
+            <div class="field">
+              <label for="trCategoria">Categoria</label>
+              <input type="text" id="trCategoria" placeholder="Ex.: Material, Campo, Mensalidade">
+            </div>
+            <div class="field full">
+              <label for="trDescricao">Descrição</label>
+              <input type="text" id="trDescricao" required placeholder="Ex.: Compra de 2 bolas de treino">
+            </div>
+            <div class="field full">
+              <label for="trComprovante">Link do comprovante (opcional)</label>
+              <input type="url" id="trComprovante" placeholder="https://...">
+            </div>
+            <div class="full">
+              <button type="submit" class="btn btn-primary btn-sm">Salvar lançamento</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Lançamentos Registrados</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Valor</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmTransparencia">
+              <tr><td colspan="6">Carregando lançamentos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. TREINOS -->
+      <section id="adm-treinos" class="adm-section hidden">
+        <div class="dash-card full" style="margin-bottom:18px;">
+          <h2 class="panel-title">Agendar Novo Treino</h2>
+          <form id="formTreino" class="form admin-form-grid" onsubmit="handleCriarTreino(event)">
+            <div class="field">
+              <label for="trnData">Data do treino</label>
+              <input type="date" id="trnData" required>
+            </div>
+            <div class="field">
+              <label for="trnHorario">Horário</label>
+              <input type="text" id="trnHorario" value="20:00" placeholder="20:00">
+            </div>
+            <div class="field full">
+              <label for="trnLocal">Local</label>
+              <input type="text" id="trnLocal" value="Campo do CERET" required>
+            </div>
+            <div class="field full">
+              <label for="trnObs">Observação (opcional)</label>
+              <input type="text" id="trnObs" placeholder="Ex.: Treino com chuteira de trava / trazer colete">
+            </div>
+            <div class="full">
+              <button type="submit" class="btn btn-primary btn-sm">Agendar treino</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Treinos Agendados</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Local</th>
+                <th>Confirmados</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmTreinos">
+              <tr><td colspan="5">Carregando treinos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. AVISOS / MURAL -->
+      <section id="adm-avisos" class="adm-section hidden">
+        <div class="dash-card full" style="margin-bottom:18px;">
+          <h2 class="panel-title">Publicar Aviso no Mural</h2>
+          <form id="formAviso" class="form" onsubmit="handlePublicarAviso(event)">
+            <div class="field">
+              <label for="avisoTitulo">Título do aviso</label>
+              <input type="text" id="avisoTitulo" required placeholder="Ex.: Jogo sábado às 10h / Novo uniforme">
+            </div>
+            <div class="field">
+              <label for="avisoConteudo">Mensagem</label>
+              <textarea id="avisoConteudo" rows="3" required placeholder="Escreva o comunicado para os atletas..."></textarea>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:14px;">
+              <input type="checkbox" id="avisoFixado">
+              Fixar no topo do mural
+            </label>
+            <button type="submit" class="btn btn-primary btn-sm">Publicar aviso</button>
+          </form>
+        </div>
+
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Avisos Publicados</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Título</th>
+                <th>Fixado</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmAvisos">
+              <tr><td colspan="4">Carregando avisos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. PRODUTOS DAS LOJAS -->
+      <section id="adm-produtos" class="adm-section hidden">
+        <div class="dash-card full" style="margin-bottom:18px;">
+          <h2 class="panel-title">Cadastrar Produto</h2>
+          <form id="formProduto" class="form admin-form-grid" onsubmit="handleSalvarProduto(event)">
+            <div class="field">
+              <label for="prodNome">Nome do produto</label>
+              <input type="text" id="prodNome" required placeholder="Ex.: Camisa Oficial 2026">
+            </div>
+            <div class="field">
+              <label for="prodPreco">Preço (R$)</label>
+              <input type="number" id="prodPreco" step="0.01" min="0.01" required placeholder="199.00">
+            </div>
+            <div class="field">
+              <label for="prodLoja">Onde aparece?</label>
+              <select id="prodLoja">
+                <option value="false">Loja Pública (Apoiadores)</option>
+                <option value="true">Lojinha Interna (Só Atletas)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="prodDescricao">Descrição</label>
+              <input type="text" id="prodDescricao" placeholder="Ex.: Tecido dry-fit, escudo bordado">
+            </div>
+            <div class="field full">
+              <label for="prodImagem">Link da imagem (opcional)</label>
+              <input type="url" id="prodImagem" placeholder="https://...">
+            </div>
+            <div class="full">
+              <button type="submit" class="btn btn-primary btn-sm">Cadastrar produto</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="dash-card full" style="overflow-x:auto;">
+          <h2 class="panel-title">Produtos Cadastrados</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Loja</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAdmProdutos">
+              <tr><td colspan="5">Carregando produtos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>

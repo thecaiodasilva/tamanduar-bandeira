@@ -142,3 +142,17 @@ async function carregarMeusPedidos() {
     `;
   }).join('');
 }
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const perfil = await obterMeuPerfil();
+  if (perfil) {
+    if (perfil.role === 'admin') {
+      window.location.replace('admin.html');
+    } else {
+      window.location.replace('membros.html');
+    }
+    return;
+  }
+  // só mostra o formulário de login se NÃO estiver logado
+  document.getElementById('login-card').style.display = 'block';
+});
