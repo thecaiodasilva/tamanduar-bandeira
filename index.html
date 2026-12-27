@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo/styles.css">
+<link rel="stylesheet" href="estilo/refinamento.css">
+<script src="script/ui.js"></script>
 </head>
 <body>
 
@@ -21,7 +23,7 @@
       <span class="brand-text"><strong>Tamanduás-Bandeira</strong><small>Rugby Clube</small></span>
     </a>
     <nav class="nav-links" id="nav-links">
-      <a href="index.html" class="active">Início</a>
+      <a href="index.html" class="active" aria-current="page">Início</a>
       <div class="has-dropdown">
         <a href="page/time.html">O Time <span class="caret">▾</span></a>
         <div class="nav-dropdown">
@@ -211,5 +213,6 @@
 <script src="script/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script/supabase-config.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

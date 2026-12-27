@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo/styles.css">
+<link rel="stylesheet" href="../estilo/refinamento.css">
+<script src="../script/ui.js"></script>
 </head>
 <body>
 
@@ -30,7 +32,7 @@
       </div>
       <a href="tecnica.html">Equipe</a>
       <a href="jogos.html">Jogos</a>
-      <a href="eventos.html" class="active">Eventos</a>
+      <a href="eventos.html" class="active" aria-current="page">Eventos</a>
       <a href="loja.html">Loja</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -136,5 +138,6 @@
 
 <script src="../script/app.js"></script>
 <script src="../script/eventos.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

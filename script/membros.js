@@ -1,4 +1,4 @@
-﻿let perfilAtual = null;
+let perfilAtual = null;
 
 function formatarMoeda(valor) {
   return `R$ ${Number(valor || 0).toFixed(2).replace('.', ',')}`;
@@ -34,7 +34,7 @@ async function carregarLojaAtleta() {
   atualizarContadorCarrinho();
 
   if (!produtos.length) {
-    grid.innerHTML = '<p class="muted">Nenhum produto exclusivo cadastrado no momento.</p>';
+    window.exibirEstadoVazio(grid, 'Nenhum produto exclusivo', 'Os produtos aparecerão aqui quando estiverem disponíveis.');
     return;
   }
 
@@ -143,7 +143,7 @@ async function carregarTreinos() {
   const container = document.getElementById('listaTreinos');
 
   if (!treinos.length) {
-    container.innerHTML = '<p class="muted">Nenhum treino agendado no momento.</p>';
+    window.exibirEstadoVazio(container, 'Nenhum treino agendado', 'Confira a agenda novamente mais tarde.');
     return;
   }
 
@@ -197,7 +197,7 @@ async function carregarMural() {
   const container = document.getElementById('listaMensagens');
 
   if (!mensagens.length) {
-    container.innerHTML = '<p class="muted">Nenhuma mensagem publicada ainda. Seja o primeiro!</p>';
+    window.exibirEstadoVazio(container, 'Nenhum aviso publicado', 'Os comunicados da diretoria aparecerão aqui.');
     return;
   }
 

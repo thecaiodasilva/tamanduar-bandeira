@@ -1,14 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time Masculino — Touros Rugby Clube</title>
+<title>Time Masculino — Tamanduás-Bandeira Rugby Clube</title>
 <link rel="icon" type="image/png" href="../midia/todo/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo/styles.css">
+<link rel="stylesheet" href="../estilo/refinamento.css">
+<script src="../script/ui.js"></script>
 </head>
 <body>
 
@@ -22,7 +24,7 @@
     <nav class="nav-links" id="nav-links">
       <a href="../index.html" >Início</a>
       <div class="has-dropdown">
-        <a href="time.html"  class="active">O Time <span class="caret">▾</span></a>
+        <a href="time.html"  class="active" aria-current="page">O Time <span class="caret">▾</span></a>
         <div class="nav-dropdown">
           <a href="masculina.html">Time Masculino</a>
           <a href="feminina.html">Time Feminino</a>
@@ -54,7 +56,7 @@
   <div class="container">
     <div class="tabs">
       <a href="time.html">Visão geral</a>
-      <a href="masculina.html" class="active">Time Masculino</a>
+      <a href="masculina.html" class="active" aria-current="page">Time Masculino</a>
       <a href="feminina.html">Time Feminino</a>
     </div>
 
@@ -193,5 +195,6 @@
 
 
 <script src="../script/app.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

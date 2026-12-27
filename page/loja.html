@@ -1,14 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loja Oficial — Touros Rugby Clube</title>
+<title>Loja Oficial — Tamanduás-Bandeira Rugby Clube</title>
 <link rel="icon" type="image/png" href="../midia/todo/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo/styles.css">
+<link rel="stylesheet" href="../estilo/refinamento.css">
+<script src="../script/ui.js"></script>
 </head>
 <body>
 
@@ -31,7 +33,7 @@
       <a href="tecnica.html">Equipe</a>
       <a href="jogos.html">Jogos</a>
       <a href="eventos.html">Eventos</a>
-      <a href="loja.html"  class="active">Loja</a>
+      <a href="loja.html"  class="active" aria-current="page">Loja</a>
       <a href="contato.html">Contato</a>
     </nav>
     <div class="nav-actions">
@@ -57,14 +59,12 @@
 
 <section>
   <div class="container">
-    <div class="grid-products">
-
-><div class="grid-products" id="grid-produtos-publicos">
+    <div class="grid-products" id="grid-produtos-publicos">
   <p style="color:var(--marrom);">Carregando produtos...</p>
 </div>
 
     </div>
-  </div>
+  
 </section>
 
 <section>
@@ -73,9 +73,10 @@
       <h2 style="font-size:clamp(1.5rem,3.2vw,2rem);margin-bottom:10px">Compra consciente</h2>
       <p style="color:var(--cinza);max-width:620px;margin:0 auto">
         Toda a renda da loja é revertida para o custeio de viagens, materiais esportivos e
-        manutenção das categorias de base do Touros Rugby Clube. Ao comprar, você apoia o esporte.
+        manutenção das categorias de base do Tamanduás-Bandeira Rugby Clube. Ao comprar, você apoia o esporte.
       </p>
     </div>
+  
   </div>
 </section>
 
@@ -136,5 +137,6 @@
 <script src="../script/supabase-config.js"></script>
 
 <script src="../script/app-v2.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

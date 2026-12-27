@@ -1,4 +1,4 @@
-﻿/* ================= TAMANDUÁS-BANDEIRA RC — SCRIPTS ================= */
+/* ================= TAMANDUÁS-BANDEIRA RC — SCRIPTS ================= */
 (function () {
   'use strict';
 
@@ -71,13 +71,14 @@
       current = (index + slides.length) % slides.length;
       slides[current].classList.add('active');
       dots[current].classList.add('active');
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', i === current ? 'true' : 'false'); });
       resetTimer();
     }
     function next() { goTo(current + 1); }
     function prev() { goTo(current - 1); }
     function resetTimer() {
       clearInterval(timer);
-      if (slides.length > 1) timer = setInterval(next, INTERVAL);
+      if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !slider.contains(document.activeElement)) timer = setInterval(next, INTERVAL);
     }
 
     if (slides.length) slides[0].classList.add('active');
@@ -87,6 +88,8 @@
     // pausa no hover
     slider.addEventListener('mouseenter', function () { clearInterval(timer); });
     slider.addEventListener('mouseleave', resetTimer);
+    slider.addEventListener('focusin', function () { clearInterval(timer); });
+    slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget)) resetTimer(); });
 
     // pausa quando a aba não está visível
     document.addEventListener('visibilitychange', function () {
@@ -299,7 +302,7 @@
 
       var produtos = await listarProdutosPorTipo(false); // false = loja pública
       if (!produtos.length) {
-        grid.innerHTML = '<p style="color:var(--marrom);">Nenhum produto disponível no momento.</p>';
+        window.exibirEstadoVazio(grid, 'Nenhum produto disponível', 'Volte mais tarde para conferir a loja.');
         return;
       }
 

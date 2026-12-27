@@ -1,14 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Time Feminino — Touros Rugby Clube</title>
+<title>Time Feminino — Tamanduás-Bandeira Rugby Clube</title>
 <link rel="icon" type="image/png" href="../midia/todo/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo/styles.css">
+<link rel="stylesheet" href="../estilo/refinamento.css">
+<script src="../script/ui.js"></script>
 </head>
 <body>
 
@@ -22,7 +24,7 @@
     <nav class="nav-links" id="nav-links">
       <a href="../index.html" >Início</a>
       <div class="has-dropdown">
-        <a href="time.html"  class="active">O Time <span class="caret">▾</span></a>
+        <a href="time.html"  class="active" aria-current="page">O Time <span class="caret">▾</span></a>
         <div class="nav-dropdown">
           <a href="masculina.html">Time Masculino</a>
           <a href="feminina.html">Time Feminino</a>
@@ -54,7 +56,7 @@
     <div class="tabs">
       <a href="time.html">Visão geral</a>
       <a href="masculina.html">Time Masculino</a>
-      <a href="feminina.html" class="active">Time Feminino</a>
+      <a href="feminina.html" class="active" aria-current="page">Time Feminino</a>
     </div>
 
     <div class="section-head reveal">
@@ -64,7 +66,7 @@
     </div>
 
     <div class="grid-cards">
-   <article class="player reveal" id="cardVon" style="cursor:pointer;" onclick="abrirSurpresaVon()">
+   <article class="player reveal" id="cardVon" role="button" tabindex="0" aria-haspopup="dialog" style="cursor:pointer;" onclick="abrirSurpresaVon()">
   <span class="num">13</span>
   <div class="avatar"><img src="../midia/times/profissionais/von.png" alt="Von"></div>
   <h3>VON</h3>
@@ -196,7 +198,7 @@
 
 
 
-<div id="modalVon" class="von-modal-backdrop" onclick="fecharSurpresaVon(event)">
+<div id="modalVon" class="von-modal-backdrop" role="dialog" aria-modal="true" aria-label="Mensagem de Von" aria-hidden="true" onclick="fecharSurpresaVon(event)">
   <div class="von-modal-card">
     <button type="button" class="von-modal-close" onclick="fecharSurpresaVon()" aria-label="Fechar">✕</button>
 
@@ -207,7 +209,7 @@
           <p>Em 2026, você flertou comigo mas acabamos virando amigos ou semi conhecidos?</p>
         </div>
         <div class="von-photo-circle">
-          <img src="../midia/surpresa-von.jpg" alt="Eu">
+          <img src="../midia/times/profissionais/von.png" alt="Eu">
         </div>
       </div>
 
@@ -373,17 +375,21 @@
 <script>
   function abrirSurpresaVon() {
     const modal = document.getElementById('modalVon');
-    if (modal) modal.classList.add('open');
+    if (modal) { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); modal.querySelector('.von-modal-close').focus(); }
   }
   function fecharSurpresaVon(e) {
     if (!e || e.target.id === 'modalVon') {
       const modal = document.getElementById('modalVon');
-      if (modal) modal.classList.remove('open');
+      if (modal && modal.classList.contains('open')) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.getElementById('cardVon').focus(); }
     }
   }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fecharSurpresaVon();
+    const modal = document.getElementById('modalVon');
+    if (modal.classList.contains('open') && e.key === 'Tab') { e.preventDefault(); modal.querySelector('.von-modal-close').focus(); }
+    if (e.target.id === 'cardVon' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirSurpresaVon(); }
   });
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

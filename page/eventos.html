@@ -1,16 +1,18 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eventos — Touros Rugby Clube</title>
+<title>Eventos — Tamanduás-Bandeira Rugby Clube</title>
 <link rel="icon" type="image/png" href="../midia/todo/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo/styles.css">
+<link rel="stylesheet" href="../estilo/refinamento.css">
+<script src="../script/ui.js"></script>
 </head>
-<body>
+<body class="eventos-page">
 
 <header class="site-header" id="header">
   <div class="pride-stripe"></div>
@@ -30,7 +32,7 @@
       </div>
       <a href="tecnica.html">Equipe</a>
       <a href="jogos.html">Jogos</a>
-      <a href="eventos.html"  class="active">Eventos</a>
+      <a href="eventos.html"  class="active" aria-current="page">Eventos</a>
       <a href="loja.html">Loja</a>
       <a href="contato.html">Contato</a>
     </nav>
@@ -50,7 +52,7 @@
   </div>
 </section>
 
-<div class="grid-cards">
+<main class="container eventos-lista"><h2>Agenda de eventos</h2><div class="grid-cards">
   <a href="evento.html?id=portas-abertas" class="event reveal">
     <div class="event-date">05 de Abril · 10h00</div>
     <h3>Dia de Portas Abertas</h3>
@@ -59,17 +61,17 @@
       <span>📍 Campo Municipal — Setor B</span>
       <span>🎟️ Entrada gratuita</span>
     </div>
-  </a>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
 
   <a href="evento.html?id=jantar-confraternizacao" class="event reveal">
     <div class="event-date">18 de Abril · 20h00</div>
     <h3>Jantar de Confraternização</h3>
     <p>Jantar anual que reúne atletas, comissão técnica, famílias e torcedores. Momento de celebrar a temporada e fortalecer a comunidade do clube.</p>
     <div class="event-meta">
-      <span>📍 Sede do Touros RC</span>
+      <span>📍 Sede do Tamanduás-Bandeira</span>
       <span>🎟️ Ingressos na secretaria</span>
     </div>
-  </a>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
 
   <a href="evento.html?id=festival-juvenil" class="event reveal">
     <div class="event-date">17 de Maio · 09h00</div>
@@ -79,7 +81,7 @@
       <span>📍 Campo Municipal — Setor A</span>
       <span>🎟️ Entrada gratuita</span>
     </div>
-  </a>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
 
   <a href="evento.html?id=rugby-na-praca" class="event reveal">
     <div class="event-date">14 de Junho · 16h00</div>
@@ -89,17 +91,17 @@
       <span>📍 Praça Central</span>
       <span>🎟️ Entrada gratuita</span>
     </div>
-  </a>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
 
   <a href="evento.html?id=noite-do-orgulho" class="event reveal">
     <div class="event-date">28 de Junho · 18h00</div>
     <h3>Noite do Orgulho TRC</h3>
     <p>Evento de celebração da diversidade e inclusão no esporte, com roda de conversa, música e convidados da comunidade LGBTQIA+.</p>
     <div class="event-meta">
-      <span>📍 Sede do Touros RC</span>
+      <span>📍 Sede do Tamanduás-Bandeira</span>
       <span>🎟️ Entrada solidária (1 kg de alimento)</span>
     </div>
-  </a>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
 
   <a href="evento.html?id=churrasco-da-base" class="event reveal">
     <div class="event-date">12 de Julho · 11h00</div>
@@ -109,8 +111,8 @@
       <span>📍 Campo Municipal — Área de convivência</span>
       <span>🎟️ Ingressos antecipados</span>
     </div>
-  </a>
-</div>
+  <span class="event-detail">Ver detalhes <span aria-hidden="true">→</span></span></a>
+</div></main>
 
 <footer class="footer">
   <div class="pride-stripe"></div>
@@ -151,5 +153,6 @@
 
 
 <script src="../script/app.js"></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
