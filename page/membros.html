@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área de Membros — Tamanduás-Bandeira Rugby Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo/styles.css">
+  <link rel="stylesheet" href="../estilo/stylemembros.css">
+  <link rel="stylesheet" href="../estilo/dashboard.css">
+</head>
+<body>
+  <!-- Tela de bloqueio para apoiadores / deslogados -->
+  <div id="accessDenied" class="panel access-denied hidden" style="max-width:520px;margin:80px auto;padding:32px;text-align:center;">
+    <h2>Acesso exclusivo para atletas</h2>
+    <p>Esta área é reservada para atletas aprovados pela diretoria do Tamanduás-Bandeira Rugby Clube.</p>
+    <div class="denied-actions" style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+      <a href="login.html" class="btn btn-primary">Ir para Minha Conta</a>
+      <a href="../index.html" class="btn btn-ghost">Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- Layout Dashboard -->
+  <div id="membrosContent" class="dash-layout hidden">
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar">
+          <img src="../midia/todo/logo.png" alt="TB" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="dash-name" id="memberGreeting">Atleta</div>
+          <span id="memberBadge" class="dash-role role-badge atleta">atleta</span>
+        </div>
+      </div>
+
+      <nav class="dash-nav membros-tabs">
+        <button type="button" class="active" data-tab="loja" onclick="trocarAbaMembro('loja')">Lojinha do Atleta</button>
+        <button type="button" data-tab="transparencia" onclick="trocarAbaMembro('transparencia')">Transparência</button>
+        <button type="button" data-tab="treinos" onclick="trocarAbaMembro('treinos')">Treinos e Presença</button>
+        <button type="button" data-tab="mural" onclick="trocarAbaMembro('mural')">Mural de Avisos</button>
+        <a href="admin.html" id="navAdmin" class="hidden">Painel Admin</a>
+        <a href="loja.html">Loja Pública</a>
+        <a href="../index.html">Voltar ao site</a>
+      </nav>
+
+      <div class="dash-footer-actions">
+        <button type="button" onclick="sair()" style="background:rgba(232,42,30,.2);color:#fff;border:1px solid var(--vermelho);border-radius:10px;padding:10px;cursor:pointer;font-weight:600;width:100%;">
+          Sair da conta
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <span class="eyebrow" style="color:var(--vermelho);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;">Portal do Atleta</span>
+          <h1>Área de Membros</h1>
+        </div>
+      </div>
+      <div class="dash-pride-bar"></div>
+
+      <!-- 1. LOJINHA EXCLUSIVA DE ATLETAS -->
+      <section id="sec-loja" class="tab-section">
+        <div class="dash-card full">
+          <div class="panel-head-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 class="panel-title" style="margin-bottom:0;">Lojinha Exclusiva dos Atletas</h2>
+            <div class="cart-summary" style="display:flex;align-items:center;gap:10px;">
+              <span id="cartCount">0 itens</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="finalizarPedidoAtleta()">Finalizar pedido</button>
+            </div>
+          </div>
+          <p class="panel-sub" style="margin-bottom:18px;">Uniformes, itens de treino e produtos com valor exclusivo para o elenco.</p>
+          <div id="gridProdutosAtleta" class="grid-products">
+            <p class="muted">Carregando produtos...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TRANSPARÊNCIA FINANCEIRA -->
+      <section id="sec-transparencia" class="tab-section hidden">
+        <div class="dash-grid" style="margin-bottom:18px;">
+          <div class="dash-card third">
+            <h3>Total de Entradas</h3>
+            <strong id="kpiEntradas" class="stat-value valor-entrada">R$ 0,00</strong>
+          </div>
+          <div class="dash-card third">
+            <h3>Total de Gastos</h3>
+            <strong id="kpiGastos" class="stat-value valor-gasto">R$ 0,00</strong>
+          </div>
+          <div class="dash-card third">
+            <h3>Saldo Atual</h3>
+            <strong id="kpiSaldo" class="stat-value">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="dash-card full table-wrap" style="overflow-x:auto;">
+          <h2 class="panel-title">Movimentações do Clube</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Valor</th>
+                <th>Comprovante</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyTransparencia">
+              <tr><td colspan="6">Carregando movimentações...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. TREINOS E PRESENÇA -->
+      <section id="sec-treinos" class="tab-section hidden">
+        <div class="dash-card full">
+          <h2 class="panel-title">Agenda de Treinos e Confirmação</h2>
+          <p class="panel-sub" style="margin-bottom:16px;">Confirme sua presença nos próximos treinos para ajudar a comissão técnica no planejamento.</p>
+          <div id="listaTreinos" class="treinos-list">
+            <p class="muted">Carregando treinos...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MURAL DE AVISOS -->
+      <section id="sec-mural" class="tab-section hidden">
+        <div class="dash-card full" style="margin-bottom:16px;">
+          <h2 class="panel-title">Mural de Avisos da Diretoria</h2>
+          <p class="panel-sub">Recados oficiais, datas de jogos, uniformes e comunicados do clube.</p>
+        </div>
+        <div id="listaMensagens" class="mural-list">
+          <p class="muted">Carregando avisos...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script/supabase-config.js"></script>
+  <script src="../script/membros.js"></script>
+</body>
+</html>

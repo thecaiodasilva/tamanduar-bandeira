@@ -1,0 +1,4 @@
+id,nome,email,telefone,apelido,role,ativo,criado_em
+00000000-0000-0000-0000-000000000001,Caio Silva,caio@tamanduabandeira.com.br,11999990001,Caio,admin,true,2026-12-19T12:00:00Z
+00000000-0000-0000-0000-000000000002,Lucas Ribeiro,lucas@tamanduabandeira.com.br,11999990002,Lucas,membro,true,2026-12-19T12:05:00Z
+00000000-0000-0000-0000-000000000003,Atleta Novo,novo@tamanduabandeira.com.br,11999990003,Novato,pendente,true,2026-12-19T12:10:00Z
