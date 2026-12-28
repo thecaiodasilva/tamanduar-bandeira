@@ -250,7 +250,7 @@ async function listarProdutosPorTipo(apenasMembros = false) {
     .from('products')
     .select('*')
     .eq('ativo', true)
-    .eq('apenas_membros', apenasMembros)
+    .contains('lojas', [apenasMembros ? 'atleta' : 'publica'])
     .order('nome', { ascending: true });
 
   if (error) {
@@ -498,6 +498,7 @@ async function criarProdutoAdmin(dados) {
       descricao: dados.descricao.trim() || null,
       preco: Number(dados.preco),
       apenas_membros: Boolean(dados.apenas_membros),
+      lojas: dados.lojas,
       imagem_url: dados.imagem_url.trim() || null,
       ativo: true
     });

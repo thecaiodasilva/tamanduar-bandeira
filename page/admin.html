@@ -56,12 +56,12 @@
 
     <!-- ÁREA PRINCIPAL -->
     <main class="dash-main">
+      <div id="toast" role="status" aria-live="polite"></div>
       <div class="dash-topbar">
         <div>
           <span class="eyebrow" style="color:var(--vermelho);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;">Gestão do Clube</span>
           <h1><span class="dash-default-title">Painel Administrativo</span><span class="dash-view-title" data-view="membros">Membros</span><span class="dash-view-title" data-view="pedidos">Pedidos da Loja</span><span class="dash-view-title" data-view="transparencia">Transparência</span><span class="dash-view-title" data-view="treinos">Treinos</span><span class="dash-view-title" data-view="avisos">Avisos</span><span class="dash-view-title" data-view="produtos">Produtos</span></h1><p class="dash-description"><span class="dash-view-title" data-view="membros">Consulte os membros e seus perfis.</span><span class="dash-view-title" data-view="pedidos">Acompanhe os pedidos e seus status.</span><span class="dash-view-title" data-view="transparencia">Registre e acompanhe as movimentações do clube.</span><span class="dash-view-title" data-view="treinos">Organize a agenda de treinos.</span><span class="dash-view-title" data-view="avisos">Publique e acompanhe os comunicados.</span><span class="dash-view-title" data-view="produtos">Gerencie o catálogo das lojas.</span></p>
         </div>
-<button type="button" class="btn btn-primary dash-quick" onclick="trocarAbaAdmin('transparencia')">Novo lançamento</button>
       </div>
       <div class="dash-pride-bar"></div>
 
@@ -101,10 +101,11 @@
     <th>Total</th>
     <th>Itens</th>
     <th>Atualizar</th>
+    <th>Ações</th>
   </tr>
 </thead>
 <tbody id="tbodyPedidos">
-  <tr><td colspan="6">Carregando pedidos...</td></tr>
+  <tr><td colspan="7">Carregando pedidos...</td></tr>
 </tbody>
           </table></div>
         </div>
@@ -112,6 +113,21 @@
 
       <!-- 3. TRANSPARÊNCIA -->
       <section id="adm-transparencia" class="adm-section hidden">
+        <div class="dash-card full">
+          <h2 class="panel-title">Importar planilha (.csv / .xlsx)</h2>
+          <p class="panel-sub">Use o modelo CSV. Em arquivos Excel, será lida a primeira aba.</p>
+          <div class="form">
+            <div class="field">
+              <label for="arquivoTransparencia">Selecionar planilha</label>
+              <input id="arquivoTransparencia" type="file" accept=".csv,.xlsx">
+            </div>
+            <p id="resumoImportacao" role="status" aria-live="polite"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="baixarModeloTransparencia()">Baixar modelo CSV</button>
+              <button type="button" id="confirmarImportacao" class="btn btn-primary btn-sm" disabled>Confirmar importação</button>
+            </div>
+          </div>
+        </div>
         <div class="dash-card full" style="margin-bottom:18px;">
           <h2 class="panel-title">Novo Lançamento (Entrada ou Gasto)</h2>
           <form id="formTransparencia" class="form admin-form-grid" onsubmit="handleSalvarTransparencia(event)">
@@ -270,11 +286,11 @@
               <input type="number" id="prodPreco" step="0.01" min="0.01" required placeholder="199.00">
             </div>
             <div class="field">
-              <label for="prodLoja">Onde aparece?</label>
-              <select id="prodLoja">
-                <option value="false">Loja Pública (Apoiadores)</option>
-                <option value="true">Lojinha Interna (Só Atletas)</option>
-              </select>
+              <span>Onde aparece?</span>
+              <div id="prodLoja">
+                <label><input type="checkbox" value="publica" checked> Loja Oficial</label>
+                <label><input type="checkbox" value="atleta" checked> Lojinha do Atleta</label>
+              </div>
             </div>
             <div class="field full">
               <label for="prodDescricao">Descrição</label>
@@ -285,7 +301,8 @@
               <input type="url" id="prodImagem" placeholder="https://...">
             </div>
             <div class="full">
-              <button type="submit" class="btn btn-primary btn-sm">Cadastrar produto</button>
+              <button type="submit" id="salvarProdutoBtn" class="btn btn-primary btn-sm">Cadastrar produto</button>
+              <button type="button" id="cancelarEdicaoProduto" class="btn btn-ghost btn-sm hidden" hidden>Cancelar edição</button>
             </div>
           </form>
         </div>
@@ -314,6 +331,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../script/supabase-config.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="../script/admin.js"></script>
 <script src="../script/dashboard-menu.js"></script>
 </body>
