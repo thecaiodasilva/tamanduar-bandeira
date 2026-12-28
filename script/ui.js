@@ -15,6 +15,15 @@ window.exibirEstadoVazio = function (elemento, titulo, descricao) {
 };
 
 document.addEventListener('DOMContentLoaded', function () {
+  var contas = document.querySelectorAll('.account-link[data-member-href]');
+  if (contas.length && typeof supabaseClient !== 'undefined' && supabaseClient.auth) {
+    contas.forEach(function (link) {
+      var destinoLogin = link.getAttribute('href');
+      supabaseClient.auth.onAuthStateChange(function (_evento, sessao) {
+        link.setAttribute('href', sessao ? link.dataset.memberHref : destinoLogin);
+      });
+    });
+  }
   document.querySelectorAll('.nav-links').forEach(function (nav) {
     nav.setAttribute('aria-label', 'Navegação principal');
   });
