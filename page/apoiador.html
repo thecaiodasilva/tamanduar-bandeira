@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do Apoiador — Tamanduás-Bandeira Rugby Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../estilo/styles.css">
+  <link rel="stylesheet" href="../estilo/dashboard.css">
+  <link rel="stylesheet" href="../estilo/refinamento.css">
+</head>
+<body class="dashboard-page">
+  <svg class="dash-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="support-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8zM8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+      <symbol id="support-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+    </defs>
+  </svg>
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar"><img src="../midia/todo/logo.png" alt="Tamanduás-Bandeira"></div>
+        <div><div class="dash-name" id="supportName">Área do Apoiador</div><span class="dash-role">Apoiador</span></div>
+      </div>
+      <button type="button" class="dash-menu-toggle" aria-expanded="false" aria-controls="supportNav">
+        <span class="dash-menu-label">Minhas Compras</span><span class="dash-menu-chevron" aria-hidden="true">&#9662;</span>
+      </button>
+      <nav class="dash-nav" id="supportNav" aria-label="Navegação do painel">
+        <span class="dash-nav-label">Áreas do painel</span>
+        <a class="active" href="#minhasCompras"><svg class="dash-icon" aria-hidden="true"><use href="#support-bag"/></svg>Minhas Compras</a>
+        <a href="loja.html"><svg class="dash-icon" aria-hidden="true"><use href="#support-bag"/></svg>Loja Oficial</a>
+        <a href="../index.html"><svg class="dash-icon" aria-hidden="true"><use href="#support-home"/></svg>Voltar ao site</a>
+      </nav>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <span class="eyebrow">Área do Apoiador</span>
+          <h1>Minhas Compras</h1>
+          <p class="dash-description">Acompanhe seus pedidos na Loja Oficial.</p>
+        </div>
+        <a class="btn btn-primary" href="loja.html">Visitar Loja Oficial</a>
+      </div>
+      <div class="dash-pride-bar"></div>
+      <section aria-label="Resumo das compras">
+        <div class="dash-grid support-kpis">
+          <div class="dash-card third"><h3>Total de pedidos</h3><strong class="stat-value" id="supportTotal">—</strong></div>
+          <div class="dash-card third"><h3>Pedidos pagos</h3><strong class="stat-value valor-entrada" id="supportPaid">—</strong></div>
+          <div class="dash-card third"><h3>Pedidos pendentes</h3><strong class="stat-value" id="supportPending">—</strong></div>
+          <div class="dash-card third"><h3>Total gasto</h3><strong class="stat-value" id="supportSpent">—</strong></div>
+        </div>
+      </section>
+      <section id="minhasCompras">
+        <div class="dash-card full">
+          <h2 class="panel-title">Histórico de pedidos</h2>
+          <div id="supportOrders" aria-live="polite"><p class="muted">Carregando compras...</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../script/supabase-config.js"></script>
+  <script src="../script/apoiador.js"></script>
+  <script src="../script/dashboard-menu.js"></script>
+</body>
+</html>

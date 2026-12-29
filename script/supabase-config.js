@@ -453,17 +453,7 @@ async function listarMeusPedidos() {
 
   const { data, error } = await supabaseClient
     .from('orders')
-    .select(`
-      id,
-      status,
-      total,
-      criado_em,
-      order_items (
-        quantidade,
-        preco_unitario,
-        products ( nome )
-      )
-    `)
+    .select('*, order_items(*, products(nome))')
     .eq('user_id', user.id)
     .order('criado_em', { ascending: false });
 
